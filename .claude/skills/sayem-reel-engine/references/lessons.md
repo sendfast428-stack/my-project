@@ -11,3 +11,7 @@
 - 2026-12-20 · Pause detection on RMS needs −45 dB; at −35 dB soft line endings were cut off.
 - 2026-12-20 · 9:16 member reel: render.js/stills.js now read the frame size from #root. When the narrator is not the person shown, drop the host bubble (a voice-reactive ring on his photo would look like he is speaking).
 - 2026-12-20 · timing.py puts a whole comma-less line into one chunk even when --map gives it several; redistribute its words across those chunks by hand (or merge two lines spoken in one breath).
+- 2026-12-20 · Fast ElevenLabs reads can run 2–3 lines in one breath: count syllable peaks per chunk against the script's syllables to map lines → chunks, then set word times by hand.
+- 2026-12-20 · Recolouring the engine: glowC in engine.js uses rgb numbers, not hex — change it too. Election look = green #0B5D3B / red #D7263D / gold #F5C542.
+- 2026-12-20 · Election icons: use the bundled Lucide (ISC) / Tabler (MIT) SVGs in assets/icons, inlined so they take currentColor. New `thud` SFX for stamps and name reveals; closing sparkle/riser/bell/thud are boosted after the voice.
+- 2026-12-20 · Creator credit (Created by Sayem Jamil · Graphic Designer & Video Editor · WhatsApp, photo on top) goes after the candidate's end card, ~4 s, never mid-video.

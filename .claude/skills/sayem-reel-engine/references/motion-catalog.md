@@ -18,7 +18,7 @@ Every motion is data in the HTML; `engine/engine.js` turns it into frames. Times
 | `left` | slide in from −40 px with unblur | list rows, steps |
 | `fade` | opacity only | overlays |
 | `data-float` | slow hover ±8 px after entering | icons in a row, the "?" bubble |
-| `data-sfx` | `0` silent · `pop` (default) · `tick` · `chime` · `sparkle` · `bell` · `whoosh` · `riser` · `key` | sound on that element's entrance |
+| `data-sfx` | `0` silent · `pop` (default) · `tick` · `chime` · `sparkle` · `bell` · `whoosh` · `riser` · `key` · `thud` (stamp/impact) | sound on that element's entrance |
 
 Nested `.el` inside `.el` work (a row appears, then its icons pop one by one).
 

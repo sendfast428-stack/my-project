@@ -36,9 +36,14 @@ def riser():
 def bell():
     n=int(2.4*sr); t=np.arange(n)/sr
     return (np.sin(2*np.pi*659.25*t)+.7*np.sin(2*np.pi*987.8*t)+.35*np.sin(2*np.pi*1318.5*t))*np.minimum(1,t/.01)*np.exp(-t/.8)
-LEVEL={'pop':-31,'tick':-30,'key':-40,'chime':-29,'whoosh':-31,'sparkle':-24,'riser':-27,'bell':-23}   # dBFS peaks under a -16 LUFS voice
-BOOST={'pop':9,'tick':10,'whoosh':6}                                                                       # extra dB once the voice has ended
-lib={k:(lambda x:x/np.max(np.abs(x)))(f()) for k,f in [('pop',pop),('tick',tick),('key',key),('chime',chime),('whoosh',whoosh),('sparkle',sparkle),('riser',riser),('bell',bell)]}
+def thud():
+    n=int(.45*sr); t=np.arange(n)/sr
+    body=np.sin(2*np.pi*np.cumsum(110*np.exp(-t/.09)+48)/sr)*np.exp(-t/.16)
+    click=np.convolve(rng.standard_normal(n),np.ones(4)/4,'same')*np.exp(-t/.008)*.5
+    return body+click
+LEVEL={'pop':-31,'tick':-30,'key':-40,'chime':-29,'whoosh':-31,'sparkle':-24,'riser':-27,'bell':-23,'thud':-24}   # dBFS peaks under a -16 LUFS voice
+BOOST={'pop':9,'tick':10,'whoosh':6,'sparkle':7,'riser':9,'bell':9,'thud':6,'chime':6}                                                                       # extra dB once the voice has ended
+lib={k:(lambda x:x/np.max(np.abs(x)))(f()) for k,f in [('pop',pop),('tick',tick),('key',key),('chime',chime),('whoosh',whoosh),('sparkle',sparkle),('riser',riser),('bell',bell),('thud',thud)]}
 last={}
 for t,k in json.load(open(f'{R}/cues.json')):
     if k not in lib: continue
