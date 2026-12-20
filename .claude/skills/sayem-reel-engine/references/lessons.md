@@ -9,3 +9,5 @@
 - 2026-12-20 · CSS masks cannot load from file:// pages — embed mask logos as data URIs (logos.py --embed).
 - 2026-12-20 · Voice script: keep the language natural and relatable (hook with the viewer's problem); avoid stiff words (খসড়া → প্রথম ভার্সন).
 - 2026-12-20 · Pause detection on RMS needs −45 dB; at −35 dB soft line endings were cut off.
+- 2026-12-20 · 9:16 member reel: render.js/stills.js now read the frame size from #root. When the narrator is not the person shown, drop the host bubble (a voice-reactive ring on his photo would look like he is speaking).
+- 2026-12-20 · timing.py puts a whole comma-less line into one chunk even when --map gives it several; redistribute its words across those chunks by hand (or merge two lines spoken in one breath).

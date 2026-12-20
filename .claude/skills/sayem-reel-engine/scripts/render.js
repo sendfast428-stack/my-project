@@ -7,10 +7,11 @@ const fs = require('fs'), path = require('path');
   const [html, out, Wn] = process.argv.slice(2); const W = +(Wn || 4), FPS = 30;
   const url = 'file://' + path.resolve(html);
   const b = await chromium.launch();
-  const vp = { width: 1080, height: 1080 };
+  let vp = { width: 1080, height: 1080 };
   const p0 = await b.newPage({ viewport: vp }); const errs = [];
   p0.on('pageerror', e => errs.push(e.message)); p0.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p0.goto(url); await p0.evaluate(() => document.fonts.ready);
+  vp = await p0.evaluate(() => { const r = document.getElementById('root'); return { width: r.offsetWidth, height: r.offsetHeight }; }); // 1:1, 9:16 or 16:9 from #root
   if (errs.length) { console.error('page errors:\n' + errs.join('\n')); process.exit(1); }
   const END = await p0.evaluate(() => window.END);
   fs.writeFileSync(path.join(out, 'cues.json'), JSON.stringify(await p0.evaluate(() => cues())));
