@@ -49,3 +49,7 @@
 | work_home_document | এলাকাবাসীর সাথে | ৬–৭ |
 | work_youth_football | তরুণ খেলোয়াড়দের সাথে | ৮ |
 | work_upazila_parishad | উপজেলা পরিষদ, চান্দিনা | ১২ (পদপ্রার্থী) |
+
+## ক্রেডিট (শেষে, ~২ সেকেন্ড, "প্রচারে…" লাইনের পরে)
+ছোট গ্লাস ব্যাজ: Sayem-এর ছবি (assets/brand/photo.png) · **Created by Sayem Jamil** · Graphic Designer & Video Editor · WhatsApp 01620171960
+মাঝে কোনো লোগো বা ওয়াটারমার্ক নেই। ব্যাজের সাথে শুধু একটা soft tick শব্দ।
