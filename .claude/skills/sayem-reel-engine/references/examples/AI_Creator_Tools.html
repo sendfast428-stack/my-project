@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>AI_Creator_Tools</title>
+<style>
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Montserrat";src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:"Noto Sans Bengali";src:url(fonts/noto-sans-bengali-bengali-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Noto Sans Bengali";src:url(fonts/noto-sans-bengali-bengali-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Noto Sans Bengali";src:url(fonts/noto-sans-bengali-bengali-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Noto Sans Bengali";src:url(fonts/noto-sans-bengali-bengali-800-normal.woff2);font-weight:800}
+:root{--primary:#6B2FA0;--hl:#C34DD6;--sub:#6E6680;--d-text:#F4F0F8;--d-hl:#E07BF0;--d-sub:#B9A9C6;
+ --shadow:0 4px 12px rgba(110,102,128,.10),0 22px 44px -14px rgba(107,47,160,.22);--font:"Montserrat","Noto Sans Bengali",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#160A1D}
+#root{position:relative;width:1080px;height:1080px;overflow:hidden;font-family:var(--font)}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.scene.light{background:radial-gradient(circle at 50% 42%,#F4F0F8 0%,#EEE7F3 55%,#E2D6E8 100%);color:var(--primary)}
+.scene.light::before{content:"";position:absolute;inset:0;background:url(paper-speckle.svg);background-size:600px;opacity:.55}
+.scene.dark{background:radial-gradient(circle at 50% 38%,#2E1238 0%,#22102B 55%,#160A1D 100%);color:var(--d-text)}
+.stage{position:absolute;inset:0;transform-origin:50% 45%}
+.beams{position:absolute;inset:0;pointer-events:none}
+.beam{position:absolute;top:-120px;width:180px;height:900px;transform-origin:50% 0;background:linear-gradient(180deg,rgba(224,123,240,.20),rgba(224,123,240,0) 80%);filter:blur(28px)}
+.el{position:absolute;will-change:transform,opacity,filter}
+.abs{position:absolute}
+.card{background:#fff;border-radius:30px;box-shadow:var(--shadow)}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1.5px solid rgba(185,169,198,.22);border-radius:30px}
+.glowcard{background:linear-gradient(160deg,rgba(224,123,240,.12),rgba(255,255,255,.02));border:1.5px solid rgba(224,123,240,.75);border-radius:30px;box-shadow:0 0 40px rgba(195,77,214,.30),inset 0 0 30px rgba(195,77,214,.10)}
+.sel{outline:2px dashed var(--hl);outline-offset:12px}
+.sel>.hd{position:absolute;width:14px;height:14px;background:#fff;border:2px solid var(--hl);border-radius:3px}
+.sel>.hd:nth-of-type(1){left:-19px;top:-19px}.sel>.hd:nth-of-type(2){right:-19px;top:-19px}
+.sel>.hd:nth-of-type(3){left:-19px;bottom:-19px}.sel>.hd:nth-of-type(4){right:-19px;bottom:-19px}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;font:700 26px/1 var(--font)}
+.lbl{font:600 24px/1.3 var(--font);color:var(--sub)}
+.dark .lbl{color:var(--d-sub)}
+.bar{height:14px;border-radius:7px;background:#ECE4F2}
+.dark .bar{background:rgba(185,169,198,.18)}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--hl);vertical-align:-.15em;margin-left:3px}
+.ico{display:block;border-radius:22%;object-fit:cover}
+.big{font:800 92px/1.15 var(--font);text-align:center;letter-spacing:-.01em}
+/* top bar */
+.topbar{left:108px;right:108px;top:70px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.tag{display:flex;align-items:center;gap:14px;height:64px;padding:0 26px 0 10px;border-radius:32px;font:700 28px/1 var(--font)}
+.light .tag{background:#fff;box-shadow:var(--shadow);color:var(--primary)}
+.dark .tag{background:rgba(255,255,255,.07);border:1.5px solid rgba(185,169,198,.25);color:#F4F0F8}
+.prog{display:flex;gap:10px}
+.prog i{width:46px;height:8px;border-radius:4px}
+.light .prog i{background:#E2D6E8}.light .prog i.on{background:var(--hl)}
+.dark .prog i{background:rgba(185,169,198,.22)}.dark .prog i.on{background:var(--d-hl);box-shadow:0 0 10px rgba(224,123,240,.8)}
+/* chat */
+.bubble{position:absolute;padding:18px 24px;border-radius:24px;font:600 26px/1.45 var(--font)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font:700 26px/1 var(--font)}
+/* host */
+#host{position:absolute;left:0;top:0;z-index:50;width:0;height:0}
+#host .ph{position:absolute;border-radius:50%;overflow:hidden;border:5px solid #E07BF0;background:#3A1648}
+#host .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#host .glowr{position:absolute;border-radius:50%;border:4px solid #E07BF0}
+#host .dash{position:absolute}
+#host .name{position:absolute;white-space:nowrap;padding:7px 16px;border-radius:999px;background:#C34DD6;color:#fff;font:700 20px/1 var(--font);box-shadow:0 6px 16px -4px rgba(107,47,160,.6)}
+/* captions */
+#cap{position:absolute;z-index:40;left:300px;right:96px;bottom:84px;height:150px;border-radius:28px;background:rgba(22,10,29,.84);border:1.5px solid rgba(224,123,240,.35);box-shadow:0 18px 40px -12px rgba(22,10,29,.55);display:flex;align-items:center;justify-content:center;padding:0 26px;text-align:center}
+#cap .t{font:700 44px/1.5 var(--font);color:#F4F0F8}
+#cap .w{display:inline-block;padding:0 .16em;margin:0 .02em;border-radius:14px}
+#cap .w.on{background:#C34DD6;color:#fff}
+.cta{left:190px;width:700px;height:74px;display:flex;align-items:center;gap:22px;padding:0 28px}
+.cta .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(224,123,240,.16);flex:none}
+.cta .k{font:600 24px/1 var(--font);color:var(--d-sub);width:140px}
+.cta .v{font:700 31px/1 var(--font);color:var(--d-text)}
+.tool{width:104px;height:104px;border-radius:24px;clip-path:inset(3px round 22px);box-shadow:0 0 26px var(--g)}
+
+/* premium glass icon tiles */
+.gt{position:relative;display:flex;align-items:center;justify-content:center;border-radius:26%;overflow:hidden;flex:none}
+.gt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 60%);pointer-events:none;z-index:2}
+.gt::after{content:"";position:absolute;left:8%;right:8%;top:4%;height:22%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));filter:blur(1px);pointer-events:none;z-index:2}
+.gt.d{background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 50%,rgba(224,123,240,.14));border:1.5px solid rgba(255,255,255,.38);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -12px 26px rgba(224,123,240,.18),0 22px 40px -14px rgba(0,0,0,.6),0 0 34px rgba(224,123,240,.28)}
+.gt.l{background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(244,240,248,.78) 60%,rgba(226,214,232,.9));border:1.5px solid rgba(255,255,255,.95);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -10px 22px rgba(195,77,214,.10),0 4px 12px rgba(110,102,128,.12),0 22px 40px -14px rgba(107,47,160,.30)}
+.gt .lg{position:relative;z-index:1;width:62%;height:62%;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.gt.d .lg{background:#F4F0F8;filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+.gt.l .lg{background:#2E1238}
+.gt img{position:relative;z-index:1;width:68%;height:68%;object-fit:contain}
+.gt img.tile{border-radius:22%;clip-path:inset(3% round 22%)}
+.gt .tx{position:relative;z-index:1;font:800 1em/1 var(--font);letter-spacing:-.02em}
+.gt.d .tx{color:#F4F0F8}.gt.l .tx{color:#2E1238}
+/* glass upgrade for cards */
+.glass,.glowcard{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 48px -18px rgba(0,0,0,.55)}
+.glowcard{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 40px rgba(195,77,214,.30),inset 0 0 30px rgba(195,77,214,.10)}
+.light .card{background:linear-gradient(160deg,#fff 0%,#FCFAFE 70%,#F7F2FA 100%);border:1.5px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(110,102,128,.10),0 22px 44px -14px rgba(107,47,160,.24)}
+</style>
+</head>
+<body>
+<div id="root">
+
+<!-- ===== S0 DARK : hook (lines 1-2) ===== -->
+<div class="scene dark" data-s="0">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:200px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:700px" data-fx="beam" data-a="16"></i></div>
+  <div class="el glass" style="left:96px;top:420px;width:270px;height:150px" data-in="0.5" data-out="4.35">
+   <div class="lbl abs" style="left:24px;top:20px">এডিটিং</div>
+   <div class="abs" style="left:24px;top:62px;right:24px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:6px"><i class="bar" style="width:90px;background:#C34DD6"></i><i class="bar" style="width:60px;background:#9B6BC4"></i><i class="bar" style="width:50px"></i></div>
+    <div style="display:flex;gap:6px"><i class="bar" style="width:40px"></i><i class="bar" style="width:110px;background:#D98AE4"></i></div>
+    <div style="display:flex;gap:6px"><i class="bar" style="width:70px;background:#9B6BC4"></i><i class="bar" style="width:80px"></i></div>
+   </div>
+  </div>
+  <div class="el glass" style="left:760px;top:160px;width:190px;height:190px;border-radius:50%" data-in="1.75" data-out="4.35" data-a="pop">
+   <svg class="abs" style="left:20px;top:20px" width="150" height="150" viewBox="0 0 150 150">
+    <circle cx="75" cy="75" r="66" fill="none" stroke="#F4F0F8" stroke-width="6"/>
+    <line data-fx="hand" data-r="900" data-c="75" x1="75" y1="75" x2="75" y2="34" stroke="#E07BF0" stroke-width="6" stroke-linecap="round"/>
+    <line data-fx="hand" data-r="75" data-c="75" x1="75" y1="75" x2="75" y2="48" stroke="#F4F0F8" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="75" cy="75" r="7" fill="#F4F0F8"/>
+   </svg>
+  </div>
+  <div class="el big" style="left:0;right:0;top:170px;color:#F4F0F8" data-in="5.2">নতুন <span class="glow" data-gl="5.7">AI</span> টুল</div>
+  <div class="el" style="left:0;right:0;top:340px;display:flex;justify-content:center;gap:34px" data-in="5.9" data-sfx="0">
+   <div class="el" style="position:relative" data-in="6.0" data-a="pop" data-fx2="float"><img class="ico" data-icon="capcut" style="width:128px;height:128px;box-shadow:0 0 30px rgba(224,123,240,.45)"></div>
+   <div class="el" style="position:relative" data-in="6.2" data-a="pop" data-fx2="float"><img class="ico" data-icon="premiere" style="width:128px;height:128px;box-shadow:0 0 30px rgba(234,119,255,.5)"></div>
+   <div class="el" style="position:relative" data-in="6.4" data-a="pop" data-fx2="float"><img class="ico" data-icon="elevenlabs" style="width:128px;height:128px;box-shadow:0 0 30px rgba(224,123,240,.45)"></div>
+   <div class="el" style="position:relative" data-in="6.6" data-a="pop" data-fx2="float"><img class="ico" data-icon="kling" style="width:128px;height:128px;box-shadow:0 0 30px rgba(224,123,240,.45)"></div>
+  </div>
+  <div class="el pill" style="left:0;right:0;margin:auto;width:max-content;top:540px;background:rgba(224,123,240,.16);border:1.5px solid rgba(224,123,240,.6);color:#F4F0F8" data-in="7.5">কাজ হবে <span style="color:#E07BF0">অনেক সহজ</span></div>
+ </div>
+</div>
+
+<!-- ===== S1 LIGHT : CapCut (lines 3-5) ===== -->
+<div class="scene light" data-s="8.48" data-tag="capcut|CapCut" data-prog="1">
+ <div class="stage">
+  <div class="el" style="left:430px;top:290px" data-in="9.36" data-out="10.3" data-a="pop">
+   <img class="ico" data-icon="capcut" style="width:220px;height:220px;box-shadow:var(--shadow)">
+  </div>
+  <div class="el card" style="left:150px;top:180px;width:780px;height:600px" data-in="10.45">
+   <div class="abs" style="left:0;top:0;right:0;height:78px;border-bottom:1.5px solid #ECE4F2;display:flex;align-items:center;gap:14px;padding:0 26px">
+    <img class="ico" data-icon="chatgpt" style="width:44px;height:44px;border-radius:12px">
+    <span style="font:700 28px/1 var(--font);color:var(--primary)">ChatGPT</span>
+    <span class="chip" style="margin-left:auto;background:#F4F0F8;color:var(--primary);font-size:20px;padding:8px 14px"><img class="ico" data-icon="capcut" style="width:28px;height:28px;border-radius:8px">CapCut</span>
+   </div>
+   <div class="el bubble" style="right:26px;top:104px;max-width:520px;background:#6B2FA0;color:#fff;border-bottom-right-radius:8px" data-in="13.2">আমার ক্যাফের জন্য একটা প্রোমো ভিডিও বানাও</div>
+   <div class="el" style="left:26px;top:228px;right:26px" data-in="13.85">
+    <div style="display:flex;gap:14px;align-items:flex-start">
+     <img class="ico" data-icon="capcut" style="width:48px;height:48px;border-radius:14px;flex:none">
+     <div style="flex:1;background:#F4F0F8;border-radius:24px;border-top-left-radius:8px;padding:18px">
+      <div style="font:600 24px/1.3 var(--font);color:var(--primary)">ভিডিওর প্রথম ভার্সন</div>
+      <div class="abs" style="left:80px;top:70px;width:400px;height:120px;border-radius:16px;background:linear-gradient(120deg,#CDB4DE,#9B6BC4);overflow:hidden">
+       <svg class="abs" style="left:176px;top:36px" width="48" height="48" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#fff"/><path d="M24 18l18 12-18 12z" fill="#6B2FA0"/></svg>
+      </div>
+      <div style="height:136px"></div>
+      <div style="position:relative;height:26px">
+       <div class="abs" data-fx="glide" data-t="14.4" style="left:0;top:0;width:150px;height:22px;border-radius:7px;background:#C34DD6"></div>
+       <div class="abs" data-fx="glide" data-t="14.6" style="left:158px;top:0;width:110px;height:22px;border-radius:7px;background:#D98AE4"></div>
+       <div class="abs" data-fx="glide" data-t="14.8" style="left:276px;top:0;width:130px;height:22px;border-radius:7px;background:#9B6BC4"></div>
+      </div>
+      <div style="position:relative;height:30px;margin-top:10px"><div class="abs bar" style="left:0;top:8px;width:100%"></div><div class="abs bar" data-fx="progress" data-t0="14.3" data-d="1.3" data-w="560" style="left:0;top:8px;width:0;background:#C34DD6"></div></div>
+     </div>
+    </div>
+   </div>
+   <div class="el pill" style="left:520px;top:250px;background:#C34DD6;color:#fff;font-size:22px;padding:10px 18px" data-in="15.62" data-a="pop" data-sfx="chime">প্রথম ভার্সন তৈরি ✓</div>
+   <div class="abs sel" style="left:26px;right:26px;bottom:24px;height:68px;border-radius:34px;background:#F4F0F8;outline-offset:6px">
+    <i class="hd"></i><i class="hd"></i><i class="hd"></i><i class="hd"></i>
+    <div class="abs" data-fx="type" data-seq='[[11.6,"আমার ক্যাফের জন্য একটা প্রোমো ভিডিও বানাও"],[13.15,""]]' data-dt="0.04" data-ph="কেমন ভিডিও চান, লিখুন…" style="left:28px;top:14px;font:600 26px/1.5 var(--font);color:var(--primary);white-space:nowrap"></div>
+    <div class="abs" data-fx="press" data-t="13.05" style="right:8px;top:6px;width:56px;height:56px;border-radius:50%;background:#C34DD6;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 12l18-9-6 18-3-7z" fill="#fff"/></svg></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S2 DARK : Premiere audio (lines 6-8) ===== -->
+<div class="scene dark" data-s="16.10" data-tag="premiere|Adobe Premiere" data-prog="2">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:240px" data-fx="beam" data-a="-14"></i><i class="beam" style="left:660px" data-fx="beam" data-a="14"></i></div>
+  <div class="el" style="left:440px;top:250px" data-in="17.3" data-out="18.9" data-a="pop"><img class="ico" data-icon="premiere" style="width:200px;height:200px;box-shadow:0 0 60px rgba(234,119,255,.55)"></div>
+  <div class="el pill" style="left:0;right:0;margin:auto;width:max-content;top:500px;background:rgba(224,123,240,.16);border:1.5px solid rgba(224,123,240,.7);color:#E07BF0;font-size:32px" data-in="18.05" data-out="18.9">নতুন আপডেট</div>
+  <div class="el glass" style="left:130px;top:200px;width:820px;height:400px" data-in="19.04" data-out="23.4">
+   <div class="abs" style="left:30px;top:26px;display:flex;gap:14px">
+    <span class="el chip" style="position:relative;background:rgba(255,255,255,.08);color:#F4F0F8" data-in="19.34" data-a="pop">🎙 কথা</span>
+    <span class="el chip" style="position:relative;background:rgba(255,255,255,.08);color:#F4F0F8" data-in="19.63" data-a="pop">♪ গান</span>
+    <span class="el chip" style="position:relative;background:rgba(255,255,255,.08);color:#F4F0F8" data-in="20.97" data-a="pop">〰 আওয়াজ</span>
+   </div>
+   <svg class="abs" style="left:30px;top:110px" width="760" height="260" viewBox="0 0 760 260" data-fx="mixwave"></svg>
+  </div>
+  <div class="el" style="left:130px;top:190px;width:820px" data-in="23.45" data-sfx="whoosh">
+   <div class="glass" data-fx="split" data-i="0" style="position:absolute;left:0;top:0;width:820px;height:118px;display:flex;align-items:center;gap:20px;padding:0 24px">
+    <span class="chip" style="background:rgba(224,123,240,.22);color:#F4F0F8;width:170px">🎙 কথা</span><svg width="560" height="80" data-fx="track" data-k="0"></svg></div>
+   <div class="glass" data-fx="split" data-i="1" style="position:absolute;left:0;top:140px;width:820px;height:118px;display:flex;align-items:center;gap:20px;padding:0 24px">
+    <span class="chip" style="background:rgba(155,107,196,.3);color:#F4F0F8;width:170px">♪ গান</span><svg width="560" height="80" data-fx="track" data-k="1"></svg></div>
+   <div class="glass" data-fx="split" data-i="2" style="position:absolute;left:0;top:280px;width:820px;height:118px;display:flex;align-items:center;gap:20px;padding:0 24px">
+    <span class="chip" style="background:rgba(185,169,198,.22);color:#F4F0F8;width:170px">〰 আওয়াজ</span><svg width="560" height="80" data-fx="track" data-k="2"></svg></div>
+  </div>
+  <div class="el" style="left:860px;top:610px" data-in="25.2" data-a="pop" data-sfx="chime">
+   <div style="width:84px;height:84px;border-radius:50%;background:#C34DD6;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(224,123,240,.8)"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S3 LIGHT : Premiere object removal (line 9) ===== -->
+<div class="scene light" data-s="25.77" data-tag="premiere|Adobe Premiere" data-prog="2">
+ <div class="stage">
+  <div class="el card" style="left:150px;top:180px;width:780px;height:600px" data-in="25.95">
+   <div class="abs" style="left:24px;top:24px;width:732px;height:470px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#E9D8F4 0%,#D6B8EA 55%,#B98ED6 100%)">
+    <svg class="abs" style="left:0;top:0" width="732" height="470" viewBox="0 0 732 470">
+     <circle cx="200" cy="150" r="56" fill="#FFF6E8" opacity=".9"/>
+     <path d="M0 330 Q160 240 330 310 T732 290 V470 H0z" fill="#9B6BC4"/>
+     <path d="M0 390 Q220 320 420 380 T732 360 V470 H0z" fill="#6B2FA0"/>
+    </svg>
+    <div class="abs" data-fx="erase" data-t="28.45" style="left:500px;top:150px;width:110px;height:250px">
+     <svg width="110" height="250" viewBox="0 0 110 250"><rect x="48" y="30" width="14" height="220" fill="#3A1648"/><rect x="10" y="20" width="90" height="56" rx="8" fill="#3A1648"/><rect x="22" y="34" width="66" height="10" rx="5" fill="#E07BF0"/><rect x="22" y="52" width="44" height="10" rx="5" fill="#B9A9C6"/></svg>
+    </div>
+    <div class="abs sel" data-fx="selbox" data-t0="26.6" data-t1="28.9" style="left:500px;top:150px;width:110px;height:250px;opacity:0"><i class="hd"></i><i class="hd"></i><i class="hd"></i><i class="hd"></i></div>
+    <div class="el" style="left:520px;top:230px" data-in="28.6" data-a="pop" data-sfx="sparkle"><svg width="70" height="70" viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0z" fill="#fff"/></svg></div>
+   </div>
+   <svg class="abs" style="left:30px;top:516px" width="40" height="40" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#C34DD6"/><path d="M13 10l11 7-11 7z" fill="#fff"/></svg>
+   <div class="abs bar" style="left:90px;top:530px;width:450px"></div>
+   <div class="abs bar" data-fx="progress" data-t0="25.95" data-d="3.3" data-w="450" style="left:90px;top:530px;width:0;background:#C34DD6"></div>
+   <div class="el pill" style="left:560px;top:510px;background:#C34DD6;color:#fff;font-size:22px;padding:10px 18px" data-in="28.95" data-a="pop" data-sfx="0">মুছে ফেলা হলো ✓</div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S4 DARK : ElevenLabs (lines 10-11) ===== -->
+<div class="scene dark" data-s="29.21" data-tag="elevenlabs|ElevenLabs" data-prog="3">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:200px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:700px" data-fx="beam" data-a="16"></i></div>
+  <div class="el glass" style="left:430px;top:250px;width:220px;height:220px;border-radius:50%" data-in="29.65" data-out="30.95" data-a="pop">
+   <svg class="abs" style="left:70px;top:46px" width="80" height="120" viewBox="0 0 26 34"><rect x="7" y="2" width="12" height="20" rx="6" fill="#E07BF0"/><path d="M3 16a10 10 0 0 0 20 0M13 26v6" stroke="#F4F0F8" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+   <div class="el" style="left:160px;top:-20px" data-in="30.4" data-a="pop"><div style="width:76px;height:76px;border-radius:50%;background:#C34DD6;color:#fff;font:800 46px/76px var(--font);text-align:center;box-shadow:0 0 24px rgba(224,123,240,.8)">?</div></div>
+  </div>
+  <div class="el" style="left:330px;top:230px" data-in="31.1" data-out="33.15" data-a="pop"><img class="ico" data-icon="elevenlabs" style="width:220px;height:220px;box-shadow:0 0 60px rgba(224,123,240,.5)"></div>
+  <div class="el pill" style="left:590px;top:300px;background:rgba(224,123,240,.18);border:2px solid rgba(224,123,240,.8);color:#E07BF0;font-size:56px;padding:16px 34px;box-shadow:0 0 30px rgba(195,77,214,.5)" data-in="32.43" data-out="33.15" data-a="pop">v4</div>
+  <div class="el" style="left:0;right:0;top:200px;display:flex;justify-content:center;gap:22px" data-in="33.28" data-sfx="0">
+   <span class="el chip glass" style="position:relative;color:#F4F0F8;font-size:32px;padding:16px 28px" data-in="33.3" data-a="pop"><svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#E07BF0" stroke-width="2.2"/><circle cx="8.5" cy="10" r="1.4" fill="#E07BF0"/><circle cx="15.5" cy="10" r="1.4" fill="#E07BF0"/><path d="M7.5 14a5 5 0 0 0 9 0" fill="none" stroke="#E07BF0" stroke-width="2.2" stroke-linecap="round"/></svg>হাসি</span>
+   <span class="el chip glass" style="position:relative;color:#F4F0F8;font-size:32px;padding:16px 28px" data-in="34.0" data-a="pop"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="#E07BF0" stroke-width="2.2" stroke-linecap="round" opacity=".6"/><path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0" fill="none" stroke="#E07BF0" stroke-width="2.2" stroke-linecap="round" opacity=".35"/></svg>ফিসফিস</span>
+   <span class="el chip glowcard" style="position:relative;color:#F4F0F8;font-size:32px;padding:16px 28px" data-in="35.57" data-a="pop"><svg width="34" height="32" viewBox="0 0 24 22"><path d="M12 21C5 15.5 1 12 1 7a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 5-4 8.5-11 14z" fill="#E07BF0"/></svg>আবেগ</span>
+  </div>
+  <div class="el glass" style="left:130px;top:340px;width:820px;height:380px" data-in="36.2">
+   <div class="abs" style="left:30px;top:28px;display:flex;align-items:center;gap:14px"><img class="ico" data-icon="elevenlabs" style="width:46px;height:46px;border-radius:12px"><span class="lbl" style="color:#F4F0F8;font-weight:700">ভয়েসওভার</span></div>
+   <div class="abs" data-fx="envbars" style="left:30px;top:100px;width:760px;height:180px;display:flex;align-items:center;gap:6px"></div>
+   <div class="el pill" style="left:30px;top:300px;background:rgba(224,123,240,.2);border:1.5px solid rgba(224,123,240,.7);color:#F4F0F8;font-size:24px;padding:10px 20px" data-in="37.76" data-a="pop" data-sfx="chime">স্বাভাবিক কণ্ঠ ✓</div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S5 LIGHT : Kling (lines 12-13) ===== -->
+<div class="scene light" data-s="38.20" data-tag="kling|Kling" data-prog="4">
+ <div class="stage">
+  <div class="el card" style="left:130px;top:170px;width:820px;height:190px" data-in="38.45">
+   <div class="lbl abs" style="left:28px;top:20px">ভিডিও টাইমলাইন</div>
+   <div class="abs" style="left:28px;top:70px;right:28px;height:90px;display:flex;gap:10px;align-items:center">
+    <i style="width:200px;height:80px;border-radius:14px;background:linear-gradient(120deg,#9B6BC4,#6B2FA0)"></i>
+    <div data-fx="slot" data-t0="39.4" data-t1="44.0" style="position:relative;width:220px;height:80px;border-radius:14px;border:3px dashed #C34DD6;display:flex;align-items:center;justify-content:center;font:800 26px/1 var(--font);color:#C34DD6">B-roll</div>
+    <i style="width:300px;height:80px;border-radius:14px;background:linear-gradient(120deg,#D98AE4,#9B6BC4)"></i>
+   </div>
+  </div>
+  <div class="el card sel" style="left:130px;top:400px;width:820px;height:96px;border-radius:48px" data-in="40.62" data-a="pop">
+   <i class="hd"></i><i class="hd"></i><i class="hd"></i><i class="hd"></i>
+   <img class="ico abs" data-icon="kling" style="left:16px;top:14px;width:68px;height:68px;border-radius:18px">
+   <div class="abs" data-fx="type" data-seq='[[41.75,"সূর্যাস্তে সমুদ্রের ধারে হাঁটা"]]' data-dt="0.04" data-ph="যে দৃশ্য চান, লিখুন…" style="left:104px;top:24px;font:600 30px/1.5 var(--font);color:var(--primary);white-space:nowrap"></div>
+   <div class="abs" data-fx="press" data-t="42.85" style="right:16px;top:14px;width:68px;height:68px;border-radius:50%;background:#C34DD6;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 12l18-9-6 18-3-7z" fill="#fff"/></svg></div>
+  </div>
+  <div class="el card" style="left:290px;top:540px;width:500px;height:280px;overflow:hidden" data-in="42.95">
+   <div class="abs" style="left:16px;top:16px;right:16px;bottom:16px;border-radius:18px;overflow:hidden">
+    <div class="abs" data-fx="shimmer" data-t1="43.6" style="inset:0;background:linear-gradient(100deg,#EEE7F3 30%,#fff 50%,#EEE7F3 70%);background-size:300% 100%"></div>
+    <div class="abs" data-fx="reveal" data-t="43.37" style="inset:0;opacity:0;background:linear-gradient(180deg,#F7B8C8 0%,#D98AE4 45%,#7B4FB0 100%)">
+     <svg class="abs" style="left:0;top:0" width="468" height="248" viewBox="0 0 468 248"><circle cx="234" cy="128" r="46" fill="#FFE6C9"/><rect y="140" width="468" height="108" fill="#4E2378"/></svg>
+     <svg class="abs" data-fx="waves" style="left:0;top:150px" width="468" height="98" viewBox="0 0 468 98"></svg>
+     <div class="abs pill" style="left:14px;top:14px;padding:8px 14px;font-size:18px;background:rgba(255,255,255,.85);color:#6B2FA0">ক্লিপ তৈরি ✓</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S6 DARK : closing line 14 + OUTRO (line 15) ===== -->
+<div class="scene dark" data-s="44.32">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:220px" data-fx="beam" data-a="-18"></i><i class="beam" style="left:680px" data-fx="beam" data-a="18"></i></div>
+  <div class="el glass" style="left:120px;top:200px;width:330px;height:400px" data-in="44.6" data-out="47.9">
+   <svg class="abs" style="left:105px;top:50px" width="120" height="160" viewBox="0 0 24 32" style="filter:drop-shadow(0 0 18px #FFE6C9)"><path d="M12 1a10 10 0 0 0-6 18c1 1 2 2 2 4h8c0-2 1-3 2-4a10 10 0 0 0-6-18z" fill="#FFE6C9"/><rect x="8" y="25" width="8" height="3" rx="1.5" fill="#B9A9C6"/><rect x="9" y="29" width="6" height="2.5" rx="1.2" fill="#B9A9C6"/></svg>
+   <div class="abs" style="left:0;right:0;top:240px;text-align:center;font:700 34px/1.3 var(--font);color:#F4F0F8">আইডিয়া</div>
+   <div class="el abs" style="left:0;right:0;top:296px;text-align:center" data-in="45.0"><span class="pill" style="background:#C34DD6;color:#fff">আপনার</span></div>
+  </div>
+  <svg class="el" style="left:470px;top:370px" width="140" height="60" viewBox="0 0 140 60" data-in="45.5" data-out="47.9" data-sfx="0"><path data-draw="45.6,0.5" d="M6 30H120M100 10l22 20-22 20" fill="none" stroke="#E07BF0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 8px #E07BF0)"/></svg>
+  <div class="el glowcard" style="left:630px;top:200px;width:330px;height:400px" data-in="46.0" data-out="47.9">
+   <div class="abs" style="left:45px;top:46px;display:grid;grid-template-columns:110px 110px;gap:20px">
+    <img class="ico el" data-icon="capcut" data-in="46.1" data-a="pop" style="position:relative;width:110px;height:110px">
+    <img class="ico el" data-icon="premiere" data-in="46.25" data-a="pop" style="position:relative;width:110px;height:110px">
+    <img class="ico el" data-icon="elevenlabs" data-in="46.4" data-a="pop" style="position:relative;width:110px;height:110px">
+    <img class="ico el" data-icon="kling" data-in="46.55" data-a="pop" style="position:relative;width:110px;height:110px">
+   </div>
+   <div class="el abs" style="left:0;right:0;top:310px;text-align:center" data-in="47.35"><span class="pill" style="background:rgba(224,123,240,.2);border:1.5px solid #E07BF0;color:#F4F0F8">বাকি কাজ <b style="color:#E07BF0">AI</b></span></div>
+  </div>
+
+  <!-- OUTRO phase A (host photo glides to centre) -->
+  <div class="el" style="left:108px;right:108px;top:96px;text-align:center;font:700 50px/1.35 var(--font);color:#F4F0F8;text-wrap:balance" data-in="48.18" data-out="51.3">এমন কাজের আপডেট নিয়মিত পেতে, <span class="glow" data-gl="50.1">ফলো করে রাখুন</span></div>
+  <div class="el" style="left:0;right:0;top:520px;text-align:center" data-in="48.95" data-out="51.3">
+   <div style="font:800 56px/1.1 var(--font);color:#F4F0F8;letter-spacing:-.01em">Sayem Jamil</div>
+   <div style="font:600 32px/1.3 var(--font);color:#B9A9C6;margin-top:12px">Graphic Designer &amp; Video Editor</div>
+  </div>
+  <div class="el" style="left:0;right:0;top:690px;display:flex;justify-content:center;gap:30px" data-in="49.3" data-out="51.3" data-sfx="0">
+   <img class="el tool" src="img/tool_0.png" data-in="49.3" data-a="pop" style="position:relative;--g:#B98CFF">
+   <img class="el tool" src="img/tool_1.png" data-in="49.45" data-a="pop" style="position:relative;--g:#31A8FF">
+   <img class="el tool" src="img/tool_2.png" data-in="49.6" data-a="pop" style="position:relative;--g:#EA77FF">
+   <img class="el tool" src="img/tool_3.png" data-in="49.75" data-a="pop" style="position:relative;--g:#FF9A00">
+  </div>
+  <div class="el" style="left:0;right:0;top:850px;text-align:center;font:500 28px/1.3 var(--font);color:#E07BF0;font-style:italic" data-in="50.3" data-out="51.3">“Turning ideas into powerful visual experience”</div>
+  <!-- OUTRO phase B : follow card -->
+  <div class="el glass" style="left:108px;top:70px;height:96px;width:max-content;padding:0 30px 0 12px;border-radius:48px;display:flex;align-items:center;gap:18px" data-in="51.55">
+   <img src="img/photo.png" style="width:72px;height:72px;border-radius:50%;border:3px solid #E07BF0;object-fit:cover">
+   <div><div style="font:800 28px/1.1 var(--font);color:#F4F0F8">Sayem Jamil</div><div style="font:600 20px/1.3 var(--font);color:#E07BF0">Graphic Designer &amp; Video Editor</div></div>
+  </div>
+  <div class="el" style="left:0;right:0;top:215px;text-align:center" data-in="51.7" data-sfx="sparkle">
+   <div style="font:800 150px/1 var(--font);letter-spacing:-.03em;color:#E07BF0;text-shadow:0 0 34px rgba(195,77,214,.8)">Follow</div>
+   <div style="font:700 104px/1.05 var(--font);letter-spacing:-.02em;color:#F4F0F8">For More</div>
+  </div>
+  <div class="el" style="left:0;right:0;top:500px;display:flex;justify-content:center;gap:40px;align-items:center" data-in="52.0" data-sfx="0">
+   <svg class="el" data-in="52.05" data-a="pop" style="position:relative" width="64" height="58" viewBox="0 0 24 22"><path d="M12 21C5 15.5 1 12 1 7a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 5-4 8.5-11 14z" fill="#E07BF0" style="filter:drop-shadow(0 0 8px #E07BF0)"/></svg>
+   <svg class="el" data-in="52.25" data-a="pop" style="position:relative" width="62" height="62" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#F4F0F8"/></svg>
+   <svg class="el" data-in="52.45" data-a="pop" style="position:relative" width="62" height="62" viewBox="0 0 24 24"><path d="M22 2L2 10l8 3 3 8z" fill="#F4F0F8"/><path d="M22 2L10 13" stroke="#2E1238" stroke-width="1.6"/></svg>
+  </div>
+  <div class="el" style="left:0;right:0;top:598px;display:flex;justify-content:center;align-items:center;gap:22px;font:500 44px/1 var(--font);color:#F4F0F8;letter-spacing:.02em" data-in="52.7" data-sfx="tick">
+   SAVE FOR <b style="font-weight:800">LATER</b>
+   <svg width="40" height="50" viewBox="0 0 20 25"><path d="M2 1h16v23l-8-6-8 6z" fill="#F4F0F8"/></svg>
+  </div>
+  <div class="el glass cta" style="top:712px" data-in="53.1" data-sfx="tick">
+   <div class="ic"><svg width="26" height="28" viewBox="0 0 26 28"><path d="M14 2v17a5 5 0 1 1-5-5" fill="none" stroke="#F4F0F8" stroke-width="3.4" stroke-linecap="round"/><path d="M14 2c1 4 4 7 9 7" fill="none" stroke="#E07BF0" stroke-width="3.4" stroke-linecap="round"/></svg></div>
+   <span class="k">TikTok</span><span class="v">@sayemjamil</span>
+  </div>
+  <div class="el glass cta" style="top:800px" data-in="53.3" data-sfx="tick">
+   <div class="ic"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M15 25V14h4l.6-4H15V7.5c0-1.2.4-2 2-2h2.6V2a30 30 0 0 0-3.4-.2c-3.4 0-5.2 2-5.2 5.4V10H7.5v4H11v11z" fill="#F4F0F8"/></svg></div>
+   <span class="k">Facebook</span><span class="v">sayemjamil.p</span>
+  </div>
+  <div class="el glowcard cta" style="top:888px" data-in="53.5" data-sfx="tick">
+   <div class="ic" style="background:rgba(224,123,240,.3)"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 2a11 11 0 0 0-9.5 16.5L2 24l5.7-1.5A11 11 0 1 0 13 2z" fill="none" stroke="#F4F0F8" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 8.5c.4-.6 1.2-.6 1.5 0l1 2.2c.2.4 0 .8-.3 1.1l-.6.6c.6 1.4 1.8 2.6 3.2 3.2l.6-.6c.3-.3.7-.5 1.1-.3l2.2 1c.6.3.6 1.1 0 1.5-1.3 1-3 1.2-4.6.4a10 10 0 0 1-4.5-4.5c-.8-1.6-.6-3.3.4-4.6z" fill="#F4F0F8"/></svg></div>
+   <span class="k">WhatsApp</span><span class="v">01620171960</span>
+  </div>
+ </div>
+</div>
+
+<!-- ===== persistent layers ===== -->
+<div id="cap"><div class="t"></div></div>
+<div id="host">
+ <svg class="dash" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#E07BF0" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/></svg>
+ <div class="glowr"></div>
+ <div class="ph"><img src="img/photo.png"></div>
+ <div class="name">Sayem Jamil</div>
+</div>
+
+</div>
+<script src="data.js"></script>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,d)=>clamp((t-a)/d);
+const out3=p=>1-Math.pow(1-p,3);
+const inout=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const back=p=>{const c=1.5;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const lerp=(a,b,p)=>a+(b-a)*p;
+const seg=new Intl.Segmenter('bn',{granularity:'grapheme'});
+const END=57.0, FPS=30;
+const ENV=DATA.env, LINES=DATA.lines;
+const env=t=>{const i=Math.floor(t*FPS);return i>=0&&i<ENV.length?ENV[i]:0;};
+
+/* ---- app icons: real PNGs go in img/ ; until then a neutral placeholder tile ---- */
+const ICON_FILES=window.ICON_FILES||{premiere:'img/tool_2.png'};
+const PH={capcut:['CapCut','#2E1238'],chatgpt:['GPT','#3A1648'],elevenlabs:['11','#22102B'],kling:['Kling','#4A1E5C'],premiere:['Pr','#2E1238']};
+function phIcon(k){const [txt,bg]=PH[k];const fs=Math.min(40,64/txt.length*1.9);
+ return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#6B2FA0"/></linearGradient></defs><rect width="200" height="200" rx="44" fill="url(#g)"/><rect x="4" y="4" width="192" height="192" rx="40" fill="none" stroke="#E07BF0" stroke-width="4" opacity=".7"/><text x="100" y="${100+fs*1.3}" font-family="Montserrat,sans-serif" font-weight="800" font-size="${fs*2.2}" fill="#F4F0F8" text-anchor="middle">${txt}</text></svg>`);}
+const LOGO={chatgpt:{m:LOGO_DATA.chatgpt},elevenlabs:{m:LOGO_DATA.elevenlabs},kling:{img:'img/icon_kling.png'},premiere:{img:'img/tool_2.png',tile:1},capcut:{tx:'CapCut'}};
+function glassIcon(k,size,dark){const L=LOGO[k];let inner;
+ if(L.m)inner=`<i class="lg" style="--m:url(${L.m})"></i>`;else if(L.img)inner=`<img class="${L.tile?'tile':''}" src="${L.img}">`;else inner=`<span class="tx" style="font-size:${size*.2}px">${L.tx}</span>`;
+ return `<div class="gt ${dark?'d':'l'}" style="width:${size}px;height:${size}px">${inner}</div>`;}
+document.querySelectorAll('img[data-icon]').forEach(im=>{const k=im.dataset.icon;const size=parseFloat(im.style.width)||100;const dark=!!im.closest('.scene.dark');
+ const w=document.createElement('div');w.innerHTML=glassIcon(k,size,dark);const g=w.firstElementChild;
+ im.classList.forEach(c=>{if(c!=='ico')g.classList.add(c);});['data-in','data-a'].forEach(a=>{if(im.hasAttribute(a))g.setAttribute(a,im.getAttribute(a));});
+ if(im.classList.contains('abs')){g.style.position='absolute';g.style.left=im.style.left;g.style.top=im.style.top;}
+ if(im.style.position)g.style.position=im.style.position;im.replaceWith(g);});
+
+/* ---- scenes, top bars ---- */
+const scenes=[...document.querySelectorAll('.scene')];
+scenes.forEach((s,i)=>{s.s=+s.dataset.s;s.e=i<scenes.length-1?+scenes[i+1].dataset.s:END;s.style.zIndex=i;
+ if(s.dataset.tag){const [k,name]=s.dataset.tag.split('|');const n=+s.dataset.prog;
+  const tb=document.createElement('div');tb.className='el topbar';tb.dataset.in=s.s+0.25;tb.dataset.sfx='0';
+  tb.innerHTML=`<div class="tag">${glassIcon(k,48,s.classList.contains('dark'))}${name}</div><div class="prog">${[1,2,3,4].map(j=>`<i class="${j<=n?'on':''}"></i>`).join('')}</div>`;
+  s.querySelector('.stage').appendChild(tb);}});
+const ORIGIN=[190,915];
+
+/* ---- host (Sayem) keyframes: [t, cx, cy, d] ---- */
+const HK=[[0,540,330,300],[4.3,540,330,300],[5.2,190,915,170],[47.95,190,915,170],[48.85,540,350,250]];
+const host=document.getElementById('host'),hph=host.querySelector('.ph'),hgl=host.querySelector('.glowr'),hds=host.querySelector('.dash'),hnm=host.querySelector('.name');
+function hostAt(t){let k=HK[0];for(let i=0;i<HK.length-1;i++){const a=HK[i],b=HK[i+1];if(t>=a[0]&&t<b[0]){const p=inout((t-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],p),lerp(a[2],b[2],p)-Math.sin(p*Math.PI)*60,lerp(a[3],b[3],p)];}}
+ const l=t<HK[0][0]?HK[0]:HK[HK.length-1];return [l[1],l[2],l[3]];}
+function drawHost(t){const [x,y,d]=hostAt(t);const e=env(t);
+ const pin=back(prog(t,-0.35,.6)), pout=out3(prog(t,51.2,.45));
+ host.style.opacity=clamp(prog(t,-0.35,.3)*1)*(1-pout);host.style.transform=`translate(${x}px,${y}px) scale(${(t<0.25?pin:1)*(1-.1*pout)})`;
+ Object.assign(hph.style,{left:(-d/2)+'px',top:(-d/2)+'px',width:d+'px',height:d+'px',boxShadow:`0 0 ${30+40*e}px rgba(224,123,240,${.35+.4*e})`});
+ const g=d*(1.08+.10*e);hgl.style.left=hgl.style.top=(-g/2)+'px';hgl.style.width=hgl.style.height=g+'px';hgl.style.opacity=.25+.75*e;
+ const s=d*1.22;hds.style.left=hds.style.top=(-s/2)+'px';hds.style.width=hds.style.height=s+'px';hds.style.transform=`rotate(${t*16}deg)`;
+ hnm.style.left='0px';hnm.style.top=(d/2-14)+'px';hnm.style.transform=`translateX(-50%) scale(${clamp(d/200,.85,1.1)})`;
+ hnm.style.opacity=1-clamp((t-47.9)/.4);}
+
+/* ---- captions: pages of <=5 words ---- */
+const PAGES=[];LINES.forEach(L=>{let cur=[];L.words.forEach((w,i)=>{cur.push(w);const brk=/[,?।]$/.test(w[0]);if(cur.length>=5||(brk&&cur.length>=2)||i===L.words.length-1){PAGES.push(cur);cur=[];}});});
+PAGES.forEach((p,i)=>{p.s=p[0][1]-0.08;const nx=PAGES[i+1];p.e=nx?Math.min(nx[0][1]-0.08,p[p.length-1][2]+0.6):p[p.length-1][2]+0.6;});
+const cap=document.getElementById('cap'),capt=cap.querySelector('.t');let lastPage=null;
+function drawCap(t){const p=PAGES.find(p=>t>=p.s&&t<p.e&&p.s<47.9);const vis=p?1:0;
+ cap.style.opacity=t>=47.9?0:(p?1:(t>0.2&&t<47.5?.0:0));
+ if(!p){capt.innerHTML='';return;}
+ let cur=-1;p.forEach((w,i)=>{if(t>=w[1]-0.03)cur=i;});
+ capt.innerHTML=p.map((w,i)=>`<span class="w${i===cur?' on':''}" style="opacity:${i<=cur?1:0}">${w[0]}</span>`).join(' ');}
+
+/* ---- effects ---- */
+const FX={
+ beam(el,t){const a=+el.dataset.a;el.style.transform=`rotate(${a+Math.sin(t*.6+a)*4}deg)`;el.style.opacity=.75+.25*Math.sin(t*.9+a);},
+ hand(el,t){const c=el.dataset.c||125;const r=+el.dataset.r*(t<1.8?.15:1);el.setAttribute('transform',`rotate(${t*r} ${c} ${c})`);},
+ progress(el,t){el.style.width=(+(el.dataset.w||400)*inout(clamp((t-+el.dataset.t0)/+el.dataset.d)))+'px';},
+ press(el,t){let s=1;for(const c of el.dataset.t.split(',').map(Number)){const p=(t-c)/.3;if(p>0&&p<1)s=Math.min(s,1-.12*Math.sin(p*Math.PI));}el.style.transform=`scale(${s})`;},
+ glide(el,t){const p=out3(prog(t,+el.dataset.t,.6));el.style.opacity=p;el.style.transform=`translateX(${(1-p)*60}px)`;},
+ type(el,t){const seq=JSON.parse(el.dataset.seq);const dt=+(el.dataset.dt||0.045);let cur=null;for(const s of seq)if(t>=s[0])cur=s;
+   if(!cur||cur[1]===''){el.innerHTML=`<span style="color:#B9A9C6">${el.dataset.ph||''}</span>`;return;}
+   const g=[...seg.segment(cur[1])].map(x=>x.segment);const n=clamp(Math.floor((t-cur[0])/dt)+1,0,g.length);
+   const blink=n<g.length||Math.floor(t*2.2)%2===0;el.innerHTML=g.slice(0,n).join('')+`<i class="caret" style="opacity:${blink?1:0}"></i>`;},
+ mixwave(el,t){const W=760,H=260,cols=['#E07BF0','#9B6BC4','#B9A9C6'];let s='';
+   for(let k=0;k<3;k++){let d='';for(let x=0;x<=W;x+=6){const y=H/2+Math.sin(x*.035*(k+1)+t*(3+k))*40*Math.sin(x*.01+k)+Math.sin(x*.11+t*5+k*2)*18;d+=(x?'L':'M')+x+' '+y.toFixed(1);}
+    s+=`<path d="${d}" fill="none" stroke="${cols[k]}" stroke-width="4" opacity=".85" stroke-linecap="round"/>`;}el.innerHTML=s;},
+ split(el,t){const i=+el.dataset.i;const p=out3(prog(t,23.5,.8));el.style.transform=`translateY(${(1-p)*(140-i*140)}px)`;el.style.opacity=.3+.7*p;},
+ track(el,t){const k=+el.dataset.k;const cols=['#E07BF0','#9B6BC4','#B9A9C6'];let d='';
+   for(let x=0;x<=560;x+=5){const a=k===0?28*Math.abs(Math.sin(x*.05+t*4))*Math.abs(Math.sin(x*.013)):k===1?22*Math.sin(x*.06+t*3):9*Math.sin(x*.21+t*7);d+=(x?'L':'M')+x+' '+(40+a*(k===0?Math.sign(Math.sin(x*.9)):1)).toFixed(1);}
+   el.innerHTML=`<path d="${d}" fill="none" stroke="${cols[k]}" stroke-width="4" stroke-linecap="round"/>`;},
+ erase(el,t){const p=inout(prog(t,+el.dataset.t,.6));el.style.opacity=1-p;el.style.filter=`blur(${10*p}px)`;el.style.transform=`scale(${1-.1*p})`;},
+ selbox(el,t){const a=+el.dataset.t0,b=+el.dataset.t1;el.style.opacity=clamp((t-a)/.3)*(1-clamp((t-b)/.3));},
+ envbars(el,t){if(!el._b){for(let i=0;i<46;i++){const b=document.createElement('i');b.style.cssText=`display:block;flex:1;border-radius:6px;background:linear-gradient(180deg,#E07BF0,#9B6BC4)`;el.appendChild(b);}el._b=[...el.children];}
+   el._b.forEach((b,i)=>{const lag=env(t-i*0.012);const v=.08+.92*lag*(.55+.45*Math.abs(Math.sin(i*.7+t*6)));b.style.height=(180*v)+'px';});},
+ slot(el,t){const a=+el.dataset.t0,b=+el.dataset.t1;const p=.5+.5*Math.sin((t-a)*6);const on=t>=a&&t<b;
+   el.style.boxShadow=on?`0 0 ${10+16*p}px rgba(195,77,214,${.3+.4*p})`:'none';
+   const f=inout(prog(t,b,.4));el.style.background=f>0?`linear-gradient(180deg,rgba(247,184,200,${f}),rgba(123,79,176,${f}))`:'transparent';el.style.color=f>.5?'#fff':'#C34DD6';},
+ shimmer(el,t){el.style.backgroundPosition=`${(-(t*120)%300)}% 0`;},
+ reveal(el,t){el.style.opacity=inout(prog(t,+el.dataset.t,.5));},
+ waves(el,t){let s='';for(let k=0;k<3;k++){let d='';for(let x=0;x<=468;x+=6){d+=(x?'L':'M')+x+' '+(18+k*26+Math.sin(x*.04+t*2+k)*6).toFixed(1);}s+=`<path d="${d}" fill="none" stroke="rgba(255,230,201,${.6-k*.15})" stroke-width="3"/>`;}el.innerHTML=s;},
+};
+const els=[...document.querySelectorAll('.el')];
+const fxs=[...document.querySelectorAll('[data-fx]')];
+const draws=[...document.querySelectorAll('[data-draw]')];
+draws.forEach(p=>{p.setAttribute('pathLength','1');p.style.strokeDasharray='1';});
+const gls=[...document.querySelectorAll('[data-gl]')];
+function seek(t){
+ scenes.forEach((s,i)=>{const nxt=scenes[i+1];const vis=t>=s.s&&(!nxt||t<nxt.s+0.95);s.style.visibility=vis?'visible':'hidden';if(!vis)return;
+   if(i>0){const p=inout(prog(t,s.s,0.9));s.style.clipPath=p>=1?'none':`circle(${p*1290}px at ${ORIGIN[0]}px ${ORIGIN[1]}px)`;}
+   s.querySelector('.stage').style.transform=`scale(${1+0.025*clamp((t-s.s)/(s.e-s.s+1))})`;});
+ els.forEach(el=>{const a=+el.dataset.in,o=el.dataset.out!==undefined?+el.dataset.out:1e9,ty=el.dataset.a||'rise';let op,tr,bl;
+   if(ty==='pop'){const p=prog(t,a,.55);op=clamp(p*2.5);tr=`scale(${t<a?.6:lerp(.6,1,back(p))})`;bl=0;}
+   else{const p=out3(prog(t,a,.8));op=p;tr=`translateY(${(1-p)*26}px) scale(${.97+.03*p})`;bl=6*(1-p);}
+   const q=out3(prog(t,o,.45));if(q>0){op*=1-q;bl+=8*q;tr+=` translateY(${-14*q}px)`;}
+   if(el.dataset.fx2==='float'&&t>a)tr+=` translateY(${Math.sin((t-a)*1.4+a)*8}px)`;
+   el.style.opacity=op;el.style.transform=tr;el.style.filter=bl>.05?`blur(${bl}px)`:'none';});
+ fxs.forEach(el=>FX[el.dataset.fx](el,t));
+ draws.forEach(p=>{const [a,d]=p.dataset.draw.split(',').map(Number);p.style.strokeDashoffset=1-inout(prog(t,a,d));});
+ gls.forEach(s=>{const p=out3(prog(t,+s.dataset.gl,.5));s.style.color=p>0?`rgb(${lerp(244,224,p)},${lerp(240,123,p)},${lerp(248,240,p)})`:'';s.style.textShadow=`0 0 ${22*p}px rgba(195,77,214,${.75*p})`;});
+ drawHost(t);drawCap(t);
+}
+function cues(){const c=[];scenes.forEach((s,i)=>{if(i>0)c.push([s.s,'whoosh']);});
+ c.push([4.3,'whoosh']);c.push([47.95,'whoosh']);c.push([51.3,'riser']);
+ els.forEach(el=>{const k=el.dataset.sfx;if(k==='0')return;c.push([+el.dataset.in,k||'pop']);});
+ document.querySelectorAll('[data-fx=press]').forEach(el=>el.dataset.t.split(',').forEach(x=>c.push([+x,'tick'])));
+ document.querySelectorAll('[data-fx=type]').forEach(el=>{for(const s of JSON.parse(el.dataset.seq)){const g=[...seg.segment(s[1])].length;const dt=+(el.dataset.dt||0.045);for(let i=0;i<g;i+=2)c.push([s[0]+i*dt,'key']);}});
+ c.push([28.45,'whoosh']);c.push([54.2,'bell']);
+ return c.filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]);}
+window.seek=seek;window.cues=cues;window.END=END;
+</script>
+</body>
+</html>
