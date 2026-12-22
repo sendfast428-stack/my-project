@@ -26,17 +26,22 @@ def label(text, x, y, w, dark=True, t=None):
     col = '#F5F9F2' if dark else '#0B5D3B'
     return f'<div class="abs" style="left:{x}px;top:{y}px;width:{w}px;text-align:center;font:700 34px/1.25 var(--font);color:{col}">{text}</div>'
 
+def popdisc(src, cx, cy, r, iw, ih, dx, t, fill, sheen_t, popup=300):
+    """glass disc with a background-free cutout whose head pops out above the circle"""
+    d=2*r; W=d; H=d+popup
+    return f'''<div class="el" style="left:{cx-r}px;top:{cy-r-popup}px;width:{W}px;height:{H}px" data-in="{t}" data-sfx="0"><div data-fx="glassin" data-t="{t+0.02}" style="position:absolute;inset:0;transform-origin:50% {popup+r}px">
+  <div class="gdisc" style="position:absolute;left:0;top:{popup}px;width:{d}px;height:{d}px"><i class="gfill" style="background:{fill}"></i><i class="gsheen" data-fx="sheen" data-t="{sheen_t}"></i></div>
+  <div style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;border-radius:0 0 {r}px {r}px;overflow:hidden;z-index:2"><img data-fx="rise" data-t="{t+0.05}" src="img/{src}" style="position:absolute;left:{(W-iw)//2+dx}px;top:{H-ih+8}px;width:{iw}px;height:{ih}px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))"></div>
+ </div></div>'''
+
 S = []
 # S0 DARK · greeting — salam photo in a round glass disc, animated in
 S.append(f'''<div class="scene dark" data-s="0">
  <div class="stage">{BEAMS3}
   <div class="el" style="left:180px;top:250px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.35),rgba(245,197,66,0) 65%)" data-in="0.05" data-a="fade" data-sfx="0"></div>
   <div class="el" style="left:190px;top:260px" data-in="0" data-a="fade" data-sfx="0"><div data-fx="orbit" data-t="0"><svg width="700" height="700" viewBox="0 0 700 700"><circle cx="350" cy="350" r="340" fill="none" stroke="rgba(245,249,242,.45)" stroke-width="3" stroke-dasharray="4 18" stroke-linecap="round"/><circle cx="350" cy="10" r="9" fill="#F5C542"/><circle cx="10" cy="350" r="6" fill="#F5F9F2"/></svg></div></div>
-  <div class="el" style="left:240px;top:310px" data-in="0" data-sfx="0"><div class="gdisc" data-fx="glassin" data-t="0.02">
-   <div class="gphoto"><img data-fx="zoomin" data-t="0.02" src="img/salam_circle.jpg"></div>
-   <i class="gsheen" data-fx="sheen" data-t="0.55"></i>
-  </div></div>
   <svg class="abs" style="left:215px;top:285px" width="650" height="650" viewBox="0 0 650 650"><circle data-draw="0.15,1.1" cx="325" cy="325" r="318" fill="none" stroke="#F5C542" stroke-width="6" stroke-linecap="round" transform="rotate(-90 325 325)" style="filter:drop-shadow(0 0 12px rgba(245,197,66,.85))"/></svg>
+  {popdisc('cut_suit.png',540,610,300,820,727,0,0,'radial-gradient(circle at 50% 40%,#E0394F,#9E1A2C 75%)',0.55)}
   <div class="el big" style="left:0;right:0;top:1060px;font-size:96px;color:#F5F9F2" data-in="0.12" data-sfx="0">আসসালামু <span class="glow" data-gl="0.58">আলাইকুম</span></div>
  </div>
 </div>''')
@@ -169,9 +174,9 @@ S.append(f'''<div class="scene dark" data-s="32.88">
 # S11 LIGHT · end card
 S.append(f'''<div class="scene light" data-s="35.45" data-origin="540,960">
  <div class="stage">
-  <div class="el eyebrow" style="top:110px;font-size:32px" data-in="35.6">১০ নং গল্লাই ইউনিয়ন পরিষদ নির্বাচন</div>
-  <div class="el" style="left:270px;top:210px;width:540px;height:540px;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:var(--shadow)" data-in="35.6" data-a="pop"><img data-fx="kb" data-t="35.6" src="img/blue_circle.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+  <div class="el eyebrow" style="top:70px;font-size:32px" data-in="35.6">১০ নং গল্লাই ইউনিয়ন পরিষদ নির্বাচন</div>
   <svg class="abs" style="left:240px;top:180px" width="600" height="600" viewBox="0 0 600 600"><circle data-draw="35.8,1.0" cx="300" cy="300" r="292" fill="none" stroke="#D7263D" stroke-width="6" transform="rotate(-90 300 300)"/></svg>
+  {popdisc('cut_wave.png',540,480,270,560,605,10,35.6,'radial-gradient(circle at 50% 40%,#2E8B57,#0B5D3B 75%)',36.3,220)}
   <div class="el" style="left:0;right:0;margin:auto;top:800px;width:max-content" data-in="37.15" data-a="pop"><span class="pill" style="background:#D7263D;color:#fff;font-size:40px;padding:14px 34px">মেম্বার পদপ্রার্থী · ৪ নং ওয়ার্ড</span></div>
   <div class="el big" style="left:0;right:0;top:885px;font-size:92px;color:#0B5D3B" data-in="39.54" data-sfx="thud">মোঃ <span class="hl" data-hl="39.76">জামাল হোসেন</span></div>
   <div class="el" style="left:0;right:0;top:1025px;text-align:center;font:700 40px/1.3 var(--font);color:#2E8B57;font-style:italic" data-in="40.2" data-sfx="0">“সততায় অটল, সেবায় অবিচল”</div>
@@ -207,6 +212,7 @@ HTML = '''<!DOCTYPE html>
 <style>
 .gdisc{position:relative;width:600px;height:600px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 45%,rgba(245,197,66,.22));border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -12px 30px rgba(0,0,0,.18)}
 .gdisc::after{content:"";position:absolute;left:12%;right:12%;top:3%;height:20%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none;z-index:3}
+.gfill{position:absolute;inset:26px;border-radius:50%;box-shadow:inset 0 0 40px rgba(0,0,0,.35);z-index:1}
 .gphoto{position:absolute;inset:30px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.55),inset 0 0 30px rgba(0,0,0,.35);z-index:1}
 .gphoto img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:52% 40%}
 .gsheen{position:absolute;top:-20%;left:0;width:34%;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:translateX(-200%) rotate(20deg);z-index:2;pointer-events:none}
@@ -244,6 +250,7 @@ FX.card3d=(el,t)=>{const p=1-Math.pow(1-_c((t-+el.dataset.t)/.95),3);const r=+el
 FX.glassin=(el,t)=>{const x=_c((t-+el.dataset.t)/.75);const c1=1.70158,c3=c1+1;const b=x<=0?0:1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);el.style.transform=`scale(${b}) rotate(${-28*(1-x)*(1-x)}deg)`;el.style.opacity=_c(x*4);};
 FX.zoomin=(el,t)=>{const x=_c((t-+el.dataset.t)/1.4);el.style.transform=`scale(${1.4-0.32*(1-Math.pow(1-x,3))}) rotate(${28*Math.pow(1-x,2)}deg)`;};
 FX.sheen=(el,t)=>{const x=_c((t-+el.dataset.t)/.7);el.style.transform=`translateX(${-200+520*(1-Math.pow(1-x,2))}%) rotate(20deg)`;};
+FX.rise=(el,t)=>{const x=_c((t-+el.dataset.t)/.9);const e=1-Math.pow(1-x,3);el.style.transform=`translateY(${(1-e)*260}px) scale(${1.15-0.15*e})`;el.style.transformOrigin="50% 100%";};
 FX.orbit=(el,t)=>{el.style.transform=`rotate(${t*22}deg)`;};
 FX.kb=(el,t)=>{const p=_c((t-+el.dataset.t)/7);el.style.transform=`scale(${1.12-0.1*p})`;};
 FX.grow=(el,t)=>{const p=_c((t-+el.dataset.t0)/.75);el.style.height=(+el.dataset.h*(1-Math.pow(1-p,3)))+'px';};
