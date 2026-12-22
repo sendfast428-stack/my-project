@@ -1,0 +1,1 @@
+window.DATA={"lines": [], "env": [], "voice_end": 0.0};
