@@ -15,3 +15,4 @@
 - 2026-12-20 · Recolouring the engine: glowC in engine.js uses rgb numbers, not hex — change it too. Election look = green #0B5D3B / red #D7263D / gold #F5C542.
 - 2026-12-20 · Election icons: use the bundled Lucide (ISC) / Tabler (MIT) SVGs in assets/icons, inlined so they take currentColor. New `thud` SFX for stamps and name reveals; closing sparkle/riser/bell/thud are boosted after the voice.
 - 2026-12-20 · Creator credit (Created by Sayem Jamil · Graphic Designer & Video Editor · WhatsApp, photo on top) goes after the candidate's end card, ~4 s, never mid-video.
+- 2026-12-23: Sayem's election landing page lives at landing/ (published to main:election/ → GitHub Pages). After every finished candidate video, add it to the page's samples and republish — see landing/README.md.
