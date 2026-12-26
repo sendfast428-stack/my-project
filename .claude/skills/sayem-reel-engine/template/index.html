@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Topic_1x1_v1</title>
+<!-- copy engine/ next to this file (build.sh-ready layout: build/index.html, build/engine/, build/img/, build/data.js, build/logos.js) -->
+<link rel="stylesheet" href="engine/engine.css">
+</head>
+<body>
+<!--
+  HOW A VIDEO IS MADE (details: SKILL.md + references/)
+  1. Each .scene = one beat-group. data-s = its start (put it in a voice pause). Scenes alternate light / dark;
+     each new scene opens as a circle from VIDEO.origin (the host bubble), 0.9 s.
+  2. Each .el = one element. data-in = the second it appears (the spoken word, from timings.json); data-out = leaves.
+     data-a = rise (default) | pop | left | fade.  data-sfx = 0 (silent) | pop | tick | chime | sparkle | bell ...
+     data-float = gentle hover.  data-fx = a living effect (catalogue: references/motion-catalog.md).
+  3. Text highlights: light scenes <span class="hl" data-hl="t"> (pill swipe) · dark scenes <span class="glow" data-gl="t">
+  4. Logos: <img data-icon="key" style="width:120px;height:120px"> → premium glass tile (VIDEO.logos below).
+  5. Max 4 things on screen, every text ≥ 0.8 s, CTA only in the outro.
+-->
+<div id="root">
+
+<!-- ===== S0 DARK · HOOK : host photo big, question, icon row ===== -->
+<div class="scene dark" data-s="0">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:200px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:700px" data-fx="beam" data-a="16"></i></div>
+  <div class="el glass" style="left:760px;top:170px;width:180px;height:180px;border-radius:50%" data-in="1.2" data-out="3.6" data-a="pop">
+   <svg class="abs" style="left:20px;top:20px" width="140" height="140" viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="none" stroke="#F4F0F8" stroke-width="6"/>
+    <line data-fx="hand" data-r="600" data-c="75" x1="75" y1="75" x2="75" y2="34" stroke="#E07BF0" stroke-width="6" stroke-linecap="round"/><circle cx="75" cy="75" r="7" fill="#F4F0F8"/></svg>
+  </div>
+  <div class="el big" style="left:0;right:0;top:170px;color:#F4F0F8" data-in="4.2">নতুন <span class="glow" data-gl="4.6">AI</span> টুল</div>
+  <div class="el" style="left:0;right:0;top:340px;display:flex;justify-content:center;gap:34px" data-in="4.8" data-sfx="0">
+   <div class="el" style="position:relative" data-in="4.9" data-a="pop" data-float><img data-icon="chatgpt" style="width:128px;height:128px"></div>
+   <div class="el" style="position:relative" data-in="5.05" data-a="pop" data-float><img data-icon="premiere" style="width:128px;height:128px"></div>
+   <div class="el" style="position:relative" data-in="5.2" data-a="pop" data-float><img data-icon="elevenlabs" style="width:128px;height:128px"></div>
+   <div class="el" style="position:relative" data-in="5.35" data-a="pop" data-float><img data-icon="kling" style="width:128px;height:128px"></div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S1 LIGHT · STEP DEMO : top bar (logo + progress), numbered steps, prompt typing, cursor click ===== -->
+<div class="scene light" data-s="6.2" data-tag="chatgpt|ChatGPT" data-prog="1/3">
+ <div class="stage">
+  <div class="el card" style="left:130px;top:180px;width:820px;height:300px" data-in="6.6">
+   <div class="abs" style="left:36px;top:34px;right:36px;display:flex;flex-direction:column;gap:22px;font:600 32px/1.2 var(--font);color:var(--primary)">
+    <div class="row el" style="position:relative" data-in="6.8" data-a="left"><span class="pill" style="background:#C34DD6;color:#fff;padding:8px 18px">১</span>অ্যাপ আপডেট করুন</div>
+    <div class="row el" style="position:relative" data-in="7.6" data-a="left"><span class="pill" style="background:#C34DD6;color:#fff;padding:8px 18px">২</span>অ্যাকাউন্টে লগইন করুন</div>
+    <div class="row el" style="position:relative" data-in="8.4" data-a="left"><span class="pill" style="background:#C34DD6;color:#fff;padding:8px 18px">৩</span>যা চান, লিখে দিন</div>
+   </div>
+  </div>
+  <div class="el card sel" style="left:130px;top:530px;width:820px;height:96px;border-radius:48px" data-in="8.6">
+   <i class="hd"></i><i class="hd"></i><i class="hd"></i><i class="hd"></i>
+   <img class="abs" data-icon="chatgpt" style="left:16px;top:14px;width:68px;height:68px">
+   <div class="abs" data-fx="type" data-seq='[[9.0,"একটা প্রোমো ভিডিও বানাও"]]' data-dt="0.045" data-ph="যা চান, লিখুন…" style="left:104px;top:24px;font:600 30px/1.5 var(--font);color:var(--primary);white-space:nowrap"></div>
+   <div class="abs" data-fx="press" data-t="10.3" style="right:16px;top:14px;width:68px;height:68px;border-radius:50%;background:#C34DD6;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 12l18-9-6 18-3-7z" fill="#fff"/></svg></div>
+  </div>
+  <div class="el" style="left:0;top:0" data-in="9.6" data-sfx="0">
+   <div class="cursor" data-fx="cursor" data-path='[[9.6,700,760,0],[10.25,900,578,1],[11.2,860,640,0]]'>
+    <div class="ring"></div><svg width="40" height="48" viewBox="0 0 40 48"><path d="M4 3l30 22-13 3 8 15-6 3-8-15-11 9z" fill="#6B2FA0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S2 DARK · RESULT : glass + glow cards, checklist, progress ring ===== -->
+<div class="scene dark" data-s="11.6" data-tag="kling|Kling" data-prog="2/3">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:240px" data-fx="beam" data-a="-14"></i><i class="beam" style="left:660px" data-fx="beam" data-a="14"></i></div>
+  <div class="el glowcard" style="left:130px;top:200px;width:560px;height:400px" data-in="12.0">
+   <div class="abs" style="left:40px;top:44px;right:40px;display:flex;flex-direction:column;gap:34px;font:600 34px/1 var(--font);color:#F4F0F8">
+    <div class="row"><span class="chk" data-fx="check" data-t="12.6"></span>দৃশ্য লিখুন</div>
+    <div class="row"><span class="chk" data-fx="check" data-t="13.3"></span>ক্যামেরা বলুন</div>
+    <div class="row"><span class="chk" data-fx="check" data-t="14.0"></span>আলো বলুন</div>
+   </div>
+  </div>
+  <div class="el" style="left:740px;top:300px" data-in="12.3">
+   <svg width="190" height="190" viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="rgba(185,169,198,.2)" stroke-width="12"/>
+    <circle data-draw="12.5,1.8" cx="95" cy="95" r="80" fill="none" stroke="#E07BF0" stroke-width="12" stroke-linecap="round" transform="rotate(-90 95 95)" style="filter:drop-shadow(0 0 8px rgba(224,123,240,.8))"/>
+    <path data-draw="14.3,0.35" d="M66 97l20 20 40-42" fill="none" stroke="#F4F0F8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S3 DARK · OUTRO : host glides to centre (phase A), then Follow card + CTA (phase B) ===== -->
+<div class="scene dark" data-s="15.6" data-origin="540,540">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:220px" data-fx="beam" data-a="-18"></i><i class="beam" style="left:680px" data-fx="beam" data-a="18"></i></div>
+  <div class="el" style="left:108px;right:108px;top:96px;text-align:center;font:700 50px/1.35 var(--font);color:#F4F0F8;text-wrap:balance" data-in="16.0" data-out="19.3">এমন আরও ভিডিও পেতে <span class="glow" data-gl="16.8">ফলো করুন</span></div>
+  <div class="el" style="left:0;right:0;top:520px;text-align:center" data-in="16.7" data-out="19.3">
+   <div style="font:800 56px/1.1 var(--font);color:#F4F0F8">Sayem Jamil</div>
+   <div style="font:600 32px/1.3 var(--font);color:#B9A9C6;margin-top:12px">Graphic Designer &amp; Video Editor</div>
+  </div>
+  <div class="el" style="left:0;right:0;top:690px;display:flex;justify-content:center;gap:30px" data-in="17.0" data-out="19.3" data-sfx="0">
+   <img class="el tool" src="img/tool_0.png" data-in="17.0" data-a="pop" style="position:relative;--g:#B98CFF">
+   <img class="el tool" src="img/tool_1.png" data-in="17.15" data-a="pop" style="position:relative;--g:#31A8FF">
+   <img class="el tool" src="img/tool_2.png" data-in="17.3" data-a="pop" style="position:relative;--g:#EA77FF">
+   <img class="el tool" src="img/tool_3.png" data-in="17.45" data-a="pop" style="position:relative;--g:#FF9A00">
+  </div>
+  <div class="el" style="left:0;right:0;top:850px;text-align:center;font:500 28px/1.3 var(--font);color:#E07BF0;font-style:italic" data-in="17.9" data-out="19.3">“Turning ideas into powerful visual experience”</div>
+  <div class="el glass" style="left:108px;top:70px;height:96px;width:max-content;padding:0 30px 0 12px;border-radius:48px;display:flex;align-items:center;gap:18px" data-in="19.55">
+   <img src="img/photo.png" style="width:72px;height:72px;border-radius:50%;border:3px solid #E07BF0;object-fit:cover">
+   <div><div style="font:800 28px/1.1 var(--font);color:#F4F0F8">Sayem Jamil</div><div style="font:600 20px/1.3 var(--font);color:#E07BF0">Graphic Designer &amp; Video Editor</div></div>
+  </div>
+  <div class="el" style="left:0;right:0;top:215px;text-align:center" data-in="19.7" data-sfx="sparkle">
+   <div style="font:800 150px/1 var(--font);letter-spacing:-.03em;color:#E07BF0;text-shadow:0 0 34px rgba(195,77,214,.8)">Follow</div>
+   <div style="font:700 104px/1.05 var(--font);letter-spacing:-.02em;color:#F4F0F8">For More</div>
+  </div>
+  <div class="el" style="left:0;right:0;top:500px;display:flex;justify-content:center;gap:40px;align-items:center" data-in="20.0" data-sfx="0">
+   <svg class="el" data-in="20.05" data-a="pop" style="position:relative" width="64" height="58" viewBox="0 0 24 22"><path d="M12 21C5 15.5 1 12 1 7a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 5-4 8.5-11 14z" fill="#E07BF0"/></svg>
+   <svg class="el" data-in="20.25" data-a="pop" style="position:relative" width="62" height="62" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#F4F0F8"/></svg>
+   <svg class="el" data-in="20.45" data-a="pop" style="position:relative" width="62" height="62" viewBox="0 0 24 24"><path d="M22 2L2 10l8 3 3 8z" fill="#F4F0F8"/><path d="M22 2L10 13" stroke="#2E1238" stroke-width="1.6"/></svg>
+  </div>
+  <div class="el" style="left:0;right:0;top:598px;display:flex;justify-content:center;align-items:center;gap:22px;font:500 44px/1 var(--font);color:#F4F0F8;letter-spacing:.02em" data-in="20.7" data-sfx="tick">SAVE FOR <b style="font-weight:800">LATER</b>
+   <svg width="40" height="50" viewBox="0 0 20 25"><path d="M2 1h16v23l-8-6-8 6z" fill="#F4F0F8"/></svg></div>
+  <div class="el glass cta" style="top:712px" data-in="21.1" data-sfx="tick"><div class="ic"><svg width="26" height="28" viewBox="0 0 26 28"><path d="M14 2v17a5 5 0 1 1-5-5" fill="none" stroke="#F4F0F8" stroke-width="3.4" stroke-linecap="round"/><path d="M14 2c1 4 4 7 9 7" fill="none" stroke="#E07BF0" stroke-width="3.4" stroke-linecap="round"/></svg></div><span class="k">TikTok</span><span class="v">@sayemjamil</span></div>
+  <div class="el glass cta" style="top:800px" data-in="21.3" data-sfx="tick"><div class="ic"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M15 25V14h4l.6-4H15V7.5c0-1.2.4-2 2-2h2.6V2a30 30 0 0 0-3.4-.2c-3.4 0-5.2 2-5.2 5.4V10H7.5v4H11v11z" fill="#F4F0F8"/></svg></div><span class="k">Facebook</span><span class="v">sayemjamil.p</span></div>
+  <div class="el glowcard cta" style="top:888px" data-in="21.5" data-sfx="tick"><div class="ic" style="background:rgba(224,123,240,.3)"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 2a11 11 0 0 0-9.5 16.5L2 24l5.7-1.5A11 11 0 1 0 13 2z" fill="none" stroke="#F4F0F8" stroke-width="2.4" stroke-linejoin="round"/></svg></div><span class="k">WhatsApp</span><span class="v">01620171960</span></div>
+ </div>
+</div>
+
+<!-- ===== persistent layers: captions + host bubble (keep these two) ===== -->
+<div id="cap"><div class="t"></div></div>
+<div id="host">
+ <svg class="dash" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#E07BF0" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/></svg>
+ <div class="glowr"></div><div class="ph"><img src="img/photo.png"></div><div class="name">Sayem Jamil</div>
+</div>
+</div>
+
+<script>
+window.VIDEO={
+ end:24.0,                       // video length (voice end + ~6 s outro); last frame held
+ origin:[190,915],               // circle reveals start from the host bubble
+ host:{keys:[[0,540,330,300],[3.6,540,330,300],[4.4,190,915,170],[15.6,190,915,170],[16.5,540,350,250]], fadeOutAt:19.2, nameHideAt:15.5},
+ captions:{hideAt:15.5,maxWords:5},
+ logos:{chatgpt:{mask:'icon_chatgpt'},elevenlabs:{mask:'icon_elevenlabs'},kling:{img:'img/icon_kling.png'},premiere:{img:'img/tool_2.png',tile:true}},
+ extraCues:[[3.6,'whoosh'],[15.6,'whoosh'],[19.3,'riser'],[22.2,'bell']],
+};
+</script>
+<script src="data.js"></script>
+<script src="logos.js"></script>
+<script src="engine/engine.js"></script>
+</body>
+</html>

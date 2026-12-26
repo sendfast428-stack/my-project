@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Redoan_Patwary_9x16_v1</title>
+<link rel="stylesheet" href="engine/engine.css">
+<style>
+#root{width:1080px;height:1920px}
+#cap{left:96px;right:96px;bottom:300px;height:150px}
+.h{left:96px;right:96px}
+.fadeb{-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 98%);mask-image:linear-gradient(180deg,#000 72%,transparent 98%)}
+.frame{background:#fff;padding:16px 16px 64px;border-radius:16px;box-shadow:0 6px 16px rgba(110,102,128,.14),0 34px 60px -20px rgba(107,47,160,.35)}
+.frame img{display:block;border-radius:6px}
+.frame .cap2{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:700 28px/1 var(--font);color:var(--primary)}
+.tape{position:absolute;top:-18px;left:50%;width:150px;height:38px;margin-left:-75px;background:rgba(195,77,214,.28);border-radius:4px;transform:rotate(-3deg)}
+.stamp{border:7px solid #C34DD6;border-radius:22px;padding:18px 34px;color:#C34DD6;text-align:center;background:rgba(255,255,255,.55)}
+.chipL{display:flex;align-items:center;gap:18px;height:92px;padding:0 34px 0 18px;border-radius:46px;font:700 38px/1 var(--font);width:max-content}
+.light .chipL{background:#fff;color:var(--primary);box-shadow:var(--shadow)}
+.dot{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 26px/1 var(--font);color:#fff;background:#C34DD6;flex:none}
+.qual{display:flex;align-items:center;justify-content:center;font:700 56px/1 var(--font);color:#F4F0F8}
+.tlab{position:absolute;width:260px;text-align:center;font:700 36px/1.2 var(--font);color:#F4F0F8}
+.gt svg{position:relative;z-index:1}
+.rowB{display:flex;align-items:center;gap:30px;font:700 50px/1.35 var(--font);color:#F4F0F8}
+.rowB .chk{width:66px;height:66px}
+.rowB .chk svg{width:34px;height:34px}
+</style>
+</head>
+<body>
+<div id="root">
+
+<!-- ===== S0 DARK · সালাম : candidate big ===== -->
+<div class="scene dark" data-s="0">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el" style="left:190px;top:260px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(224,123,240,.35),rgba(224,123,240,0) 70%)" data-in="-0.4" data-a="fade" data-sfx="0"></div>
+  <svg class="abs" style="left:170px;top:240px" width="740" height="740" viewBox="0 0 740 740"><circle data-draw="-0.3,1.4" cx="370" cy="370" r="350" fill="none" stroke="#E07BF0" stroke-width="5" transform="rotate(-90 370 370)" style="filter:drop-shadow(0 0 10px rgba(224,123,240,.8))"/></svg>
+  <img class="el fadeb" src="img/cut_green.png" style="left:190px;top:250px;width:700px" data-in="-0.5" data-sfx="0">
+  <div class="el big" style="left:0;right:0;top:1150px;font-size:96px;color:#F4F0F8" data-in="-0.3" data-sfx="0">আসসালামু <span class="glow" data-gl="0.6">আলাইকুম</span></div>
+ </div>
+</div>
+
+<!-- ===== S1 LIGHT · ঠিকানা : zoom rings + pin, stepper chips ===== -->
+<div class="scene light" data-s="1.35">
+ <div class="stage">
+  <svg class="abs" style="left:150px;top:170px" width="780" height="780" viewBox="0 0 780 780">
+   <circle cx="390" cy="390" r="360" fill="rgba(195,77,214,.05)"/>
+   <circle data-draw="1.83,0.9" cx="390" cy="390" r="360" fill="none" stroke="#B9A9C6" stroke-width="4" transform="rotate(-90 390 390)"/>
+   <circle cx="390" cy="390" r="240" fill="rgba(195,77,214,.07)"/>
+   <circle data-draw="2.40,0.9" cx="390" cy="390" r="240" fill="none" stroke="#9B6BC4" stroke-width="5" transform="rotate(-90 390 390)"/>
+   <circle cx="390" cy="390" r="120" fill="rgba(195,77,214,.12)"/>
+   <circle data-draw="4.17,0.7" cx="390" cy="390" r="120" fill="none" stroke="#C34DD6" stroke-width="7" transform="rotate(-90 390 390)"/>
+  </svg>
+  <div class="el" style="left:478px;top:405px" data-in="4.5" data-a="pop" data-sfx="chime">
+   <svg width="124" height="160" viewBox="0 0 62 80"><path d="M31 78C14 54 4 41 4 28a27 27 0 0 1 54 0c0 13-10 26-27 50z" fill="#C34DD6" stroke="#fff" stroke-width="4"/><circle cx="31" cy="28" r="10" fill="#fff"/></svg>
+  </div>
+  <div class="el" style="left:150px;top:1020px" data-in="1.83" data-a="left"><div class="chipL"><span class="dot">১</span>চান্দিনা, কুমিল্লা</div></div>
+  <div class="el" style="left:150px;top:1135px" data-in="2.40" data-a="left"><div class="chipL"><span class="dot">২</span>১ নং শুহিলপুর ইউনিয়ন</div></div>
+  <div class="el" style="left:150px;top:1250px" data-in="4.17" data-a="left"><div class="chipL"><span class="dot">৩</span><span class="hl" data-hl="4.4">৯ নং ওয়ার্ড</span></div></div>
+ </div>
+</div>
+
+<!-- ===== S2 DARK · বরিয়া : village + four qualities ===== -->
+<div class="scene dark" data-s="5.1">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:260px" data-fx="beam" data-a="-12"></i><i class="beam" style="left:640px" data-fx="beam" data-a="12"></i></div>
+  <div class="el eyebrow" style="top:190px;font-size:32px" data-in="5.4">বরিয়া গ্রাম</div>
+  <div class="el h" style="top:290px;font-size:72px" data-in="6.38">মানুষ তাঁকে <span class="glow" data-gl="7.18">চেনেন</span></div>
+  <div class="el glass qual" style="left:110px;top:520px;width:410px;height:170px" data-in="8.17" data-a="pop" data-float>উপকারী</div>
+  <div class="el glass qual" style="left:560px;top:520px;width:410px;height:170px" data-in="8.93" data-a="pop" data-float>সৎ</div>
+  <div class="el glass qual" style="left:110px;top:720px;width:410px;height:170px" data-in="9.40" data-a="pop" data-float>পরিশ্রমী</div>
+  <div class="el glowcard qual" style="left:560px;top:720px;width:410px;height:170px;color:#E07BF0" data-in="9.81" data-a="pop" data-float>তরুণ</div>
+  <svg class="el" style="left:0;top:960px" width="1080" height="460" viewBox="0 0 1080 460" data-in="5.4" data-a="fade" data-sfx="0">
+   <path d="M0 330 Q270 270 540 300 T1080 290 V460 H0z" fill="rgba(224,123,240,.16)"/>
+   <path d="M0 380 Q300 340 560 360 T1080 350 V460 H0z" fill="rgba(224,123,240,.10)"/>
+   <g fill="rgba(244,240,248,.20)">
+    <rect x="120" y="230" width="150" height="90" rx="6"/><path d="M105 235 L195 165 L285 235z"/>
+    <rect x="430" y="245" width="130" height="75" rx="6"/><path d="M415 250 L495 190 L575 250z"/>
+    <rect x="770" y="225" width="160" height="95" rx="6"/><path d="M755 230 L850 160 L945 230z"/>
+   </g>
+   <g fill="rgba(224,123,240,.30)"><circle cx="330" cy="205" r="52"/><circle cx="640" cy="215" r="44"/><circle cx="1000" cy="200" r="56"/><circle cx="40" cy="215" r="46"/></g>
+   <g stroke="rgba(224,123,240,.35)" stroke-width="10"><path d="M330 250v70M640 255v65M1000 250v70M40 255v65"/></g>
+  </svg>
+ </div>
+</div>
+
+<!-- ===== S3 LIGHT · নাম : photo in ring + name pill ===== -->
+<div class="scene light" data-s="10.55">
+ <div class="stage">
+  <div class="el" style="left:270px;top:250px;width:540px;height:540px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#EDE3F4,#D9C8E6);border:10px solid #fff;box-shadow:var(--shadow)" data-in="10.77" data-a="pop">
+   <img src="img/cut_green.png" style="position:absolute;left:-10px;top:30px;width:540px">
+  </div>
+  <svg class="abs" style="left:240px;top:220px" width="600" height="600" viewBox="0 0 600 600"><circle data-draw="10.95,1.0" cx="300" cy="300" r="290" fill="none" stroke="#C34DD6" stroke-width="6" stroke-dasharray="1" transform="rotate(-90 300 300)"/></svg>
+  <div class="el h" style="top:860px;font-size:76px;line-height:1.45" data-in="11.15">মোঃ <span class="hl" data-hl="11.44">রেদোয়ান পাটোয়ারী</span></div>
+  <div class="el eyebrow" style="top:1110px;font-size:34px" data-in="12.0">সমাজকর্মী · বরিয়া</div>
+ </div>
+</div>
+
+<!-- ===== S4 DARK · সমাজকাজ : four glass tiles linked to his badge ===== -->
+<div class="scene dark" data-s="12.82">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i></div>
+  <div class="el h" style="top:190px;font-size:64px" data-in="16.4">সমাজের <span class="glow" data-gl="16.85">নানা কাজে</span> যুক্ত</div>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1500" viewBox="0 0 1080 1500">
+   <g stroke="#E07BF0" stroke-width="4" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(224,123,240,.8))">
+    <path data-draw="16.6,0.6" d="M250 560 L470 790"/><path data-draw="16.8,0.6" d="M830 560 L610 790"/>
+    <path data-draw="17.0,0.6" d="M250 1080 L470 880"/><path data-draw="17.2,0.6" d="M830 1080 L610 880"/>
+   </g>
+  </svg>
+  <div class="el" style="left:430px;top:725px;width:220px;height:220px;border-radius:50%;overflow:hidden;border:6px solid #E07BF0;background:#3A1648;box-shadow:0 0 50px rgba(224,123,240,.55)" data-in="13.03" data-a="pop">
+   <img src="img/cut_green.png" style="position:absolute;left:-12px;top:10px;width:240px">
+  </div>
+  <div class="el" style="left:150px;top:400px" data-in="13.03" data-a="pop" data-float>
+   <div class="gt d" style="width:200px;height:200px;color:#F4F0F8"><svg width="120" height="120" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="17" r="7"/><circle cx="14" cy="23" r="5.5"/><circle cx="50" cy="23" r="5.5"/><path d="M20 50v-6a12 12 0 0 1 24 0v6"/><path d="M4 48v-3a10 10 0 0 1 14-9M60 48v-3a10 10 0 0 0-14-9"/></svg></div>
+   <div class="tlab" style="left:-30px;top:214px">যুব সমাজ</div>
+  </div>
+  <div class="el" style="left:730px;top:400px" data-in="15.10" data-a="pop" data-float>
+   <div class="gt d" style="width:200px;height:200px;color:#F4F0F8"><svg width="124" height="124" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30c0-9 8-14 16-19 8 5 16 10 16 19z"/><path d="M30 5v6"/><rect x="11" y="30" width="38" height="24" rx="2"/><path d="M25 54V44a5 5 0 0 1 10 0v10"/><path d="M55 54V20M52 20h6M55 20v-6"/></svg></div>
+   <div class="tlab" style="left:-30px;top:214px">মসজিদ</div>
+  </div>
+  <div class="el" style="left:150px;top:920px" data-in="15.43" data-a="pop" data-float>
+   <div class="gt d" style="width:200px;height:200px;color:#F4F0F8"><svg width="120" height="120" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16c9-3 18-3 26 3 8-6 17-6 26-3v34c-9-3-18-3-26 3-8-6-17-6-26-3z"/><path d="M32 19v34"/><path d="M13 26c5-1 10-1 14 1M13 34c5-1 10-1 14 1M37 27c4-2 9-2 14-1M37 35c4-2 9-2 14-1"/></svg></div>
+   <div class="tlab" style="left:-30px;top:214px">মাদ্রাসা</div>
+  </div>
+  <div class="el" style="left:730px;top:920px" data-in="15.70" data-a="pop" data-float>
+   <div class="gt d" style="width:200px;height:200px;color:#F4F0F8"><svg width="120" height="120" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6L8 58M42 6l14 52"/><path d="M32 8v8M32 24v9M32 41v10" stroke="#E07BF0"/></svg></div>
+   <div class="tlab" style="left:-30px;top:214px">রাস্তাঘাট</div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S5 LIGHT · সেবা পদ নয়, দায়িত্ব ===== -->
+<div class="scene light" data-s="19.3">
+ <div class="stage">
+  <div class="el h" style="top:330px;font-size:76px" data-in="19.47">তাঁর কাছে <span class="hl" data-hl="20.07">সেবা</span></div>
+  <div class="el card" style="left:108px;top:580px;width:864px;height:330px" data-in="20.4"></div>
+  <div class="el" style="left:170px;top:630px;font:800 130px/1.4 var(--font);color:#6E6680" data-in="20.67">পদ
+   <svg class="abs" style="left:-14px;top:96px" width="200" height="30" viewBox="0 0 200 30"><path data-draw="20.97,0.35" d="M4 18 L196 10" stroke="#C34DD6" stroke-width="10" stroke-linecap="round"/></svg>
+  </div>
+  <div class="el" style="left:410px;top:690px" data-in="21.25" data-a="left" data-sfx="0"><svg width="110" height="80" viewBox="0 0 110 80"><path d="M6 40h86M66 14l28 26-28 26" fill="none" stroke="#C34DD6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="el" style="left:545px;top:648px;font:800 100px/1.4 var(--font)" data-in="21.6" data-a="pop" data-sfx="chime"><span class="hl" data-hl="21.7">দায়িত্ব</span></div>
+  <div class="el eyebrow" style="top:1000px;font-size:34px" data-in="21.9" data-sfx="0">পদ নয়, দায়িত্ব</div>
+ </div>
+</div>
+
+<!-- ===== S6 DARK · হাসি → বিশ্বাস (emotional beat) ===== -->
+<div class="scene dark" data-s="22.35">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:200px" data-fx="beam" data-a="-18"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:700px" data-fx="beam" data-a="18"></i></div>
+  <div class="el" style="left:0;right:0;top:0;bottom:0" data-in="22.5" data-out="25.65" data-sfx="0">
+   <svg class="abs" style="left:370px;top:250px;filter:drop-shadow(0 0 14px rgba(224,123,240,.7))" width="340" height="340" viewBox="0 0 340 340">
+    <circle data-draw="22.53,0.9" cx="170" cy="170" r="150" fill="none" stroke="#E07BF0" stroke-width="12" transform="rotate(-90 170 170)"/>
+        <path data-draw="23.0,0.25" d="M112 132 L124 132" stroke="#F4F0F8" stroke-width="26" stroke-linecap="round"/>
+    <path data-draw="23.1,0.25" d="M216 132 L228 132" stroke="#F4F0F8" stroke-width="26" stroke-linecap="round"/>
+    <path data-draw="23.3,0.6" d="M100 200 Q170 270 240 200" fill="none" stroke="#F4F0F8" stroke-width="14" stroke-linecap="round"/>
+   </svg>
+   <div class="el h" style="top:680px;font-size:78px" data-in="22.53">মানুষের মুখে <span class="glow" data-gl="23.3">হাসি</span></div>
+   <div class="el h" style="top:820px;font-size:50px;color:#B9A9C6" data-in="23.6">ফোটানোই তাঁর সবচেয়ে <span class="glow" data-gl="24.84">বড় পাওয়া</span></div>
+  </div>
+  <div class="el eyebrow" style="top:300px;font-size:34px" data-in="25.83">তিনি বিশ্বাস করেন</div>
+  <div class="el glowcard" style="left:96px;top:470px;width:888px;height:520px" data-in="26.2">
+   <div class="el" style="left:0;right:0;top:110px;text-align:center;font:700 66px/1.4 var(--font);color:#F4F0F8" data-in="26.97" data-sfx="0"><span class="glow" data-gl="26.97">সৎ মানুষের</span> হাত ধরেই</div>
+   <div class="el" style="left:0;right:0;top:270px;text-align:center;font:700 66px/1.4 var(--font);color:#F4F0F8" data-in="28.32" data-sfx="0">বদলায় একটি <span class="gpill" data-gp="29.1">ওয়ার্ড</span></div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S7 LIGHT · পদপ্রার্থী : nomination photo + poster + stamp ===== -->
+<div class="scene light" data-s="29.72">
+ <div class="stage">
+  <div class="el eyebrow" style="top:150px;font-size:32px" data-in="29.9">মনোনয়নপত্র জমা</div>
+  <div class="el" style="left:80px;top:260px" data-in="29.9">
+   <div class="frame" style="transform:rotate(-4deg);position:relative"><i class="tape"></i><img src="img/nomination_submit.jpg" style="width:520px;height:693px;object-fit:cover"><div class="cap2">মনোনয়নপত্র জমা</div></div>
+  </div>
+  <div class="el" style="left:560px;top:600px" data-in="30.85">
+   <div class="frame" style="transform:rotate(5deg);position:relative"><i class="tape"></i><img src="img/poster_blue.jpg" style="width:400px;height:600px;object-fit:cover"><div class="cap2">৯ নং ওয়ার্ড</div></div>
+  </div>
+  <div class="el" style="left:120px;top:1110px" data-in="31.8" data-a="pop" data-sfx="tick">
+   <div class="stamp" style="transform:rotate(-7deg)"><div style="font:800 64px/1.25 var(--font)">মেম্বার পদপ্রার্থী</div><div style="font:700 36px/1.3 var(--font)">৯ নং ওয়ার্ড</div></div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S8 DARK · অঙ্গীকার : checklist ===== -->
+<div class="scene dark" data-s="32.95">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:240px" data-fx="beam" data-a="-14"></i><i class="beam" style="left:660px" data-fx="beam" data-a="14"></i></div>
+  <div class="el h" style="top:220px;font-size:80px" data-in="33.13">তাঁর <span class="glow" data-gl="33.42">অঙ্গীকার</span></div>
+  <div class="el glowcard" style="left:90px;top:430px;width:900px;height:860px" data-in="33.5">
+   <div class="abs" style="left:60px;right:40px;top:70px;display:flex;flex-direction:column;gap:78px">
+    <div class="el rowB" style="position:relative" data-in="34.13" data-a="left" data-sfx="0"><span class="chk" data-fx="check" data-t="34.6"></span>ওয়ার্ডের উন্নয়ন</div>
+    <div class="el rowB" style="position:relative" data-in="35.27" data-a="left" data-sfx="0"><span class="chk" data-fx="check" data-t="36.07"></span>সবার জন্য শিক্ষা</div>
+    <div class="el rowB" style="position:relative" data-in="36.67" data-a="left" data-sfx="0"><span class="chk" data-fx="check" data-t="38.02"></span>সুশাসন ও সেবার মানসিকতা</div>
+    <div class="el rowB" style="position:relative" data-in="39.0" data-a="left" data-sfx="0"><span class="chk" data-fx="check" data-t="39.74"></span>সকলের পাশে, সব সময়</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S9 LIGHT · তরুণের ভোট : ballot drop + rising bars ===== -->
+<div class="scene light" data-s="41.1">
+ <div class="stage">
+  <div class="el h" style="top:200px;font-size:70px" data-in="41.27">তরুণের হাতে <span class="hl" data-hl="42.08">তরুণের ভোট</span></div>
+  <div class="el" style="left:110px;top:500px;width:420px;height:560px" data-in="41.6">
+   <div class="abs" data-fx="drop" data-t="42.6" style="left:120px;top:60px;width:180px;height:230px;background:#fff;border:4px solid #C34DD6;border-radius:12px;box-shadow:var(--shadow)">
+    <svg class="abs" style="left:45px;top:60px" width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="36" fill="none" stroke="#C34DD6" stroke-width="6"/><path d="M27 46l12 12 25-27" fill="none" stroke="#C34DD6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </div>
+   <svg class="abs" style="left:0;top:250px" width="420" height="310" viewBox="0 0 420 310">
+    <path d="M20 60 H400 V290 a14 14 0 0 1-14 14 H34 a14 14 0 0 1-14-14z" fill="#fff" stroke="#6B2FA0" stroke-width="6"/>
+    <rect x="6" y="20" width="408" height="50" rx="12" fill="#6B2FA0"/><rect x="120" y="38" width="180" height="14" rx="7" fill="#2E1238"/>
+    <text x="210" y="205" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="800" font-size="56" fill="#6B2FA0">ব্যালট</text>
+   </svg>
+  </div>
+  <div class="el" style="left:600px;top:540px;width:380px;height:520px" data-in="43.13" data-sfx="0">
+   <div class="abs" data-fx="grow" data-t0="43.13" data-h="160" style="left:0;bottom:0;width:100px;border-radius:18px 18px 6px 6px;background:#D9C8E6"></div>
+   <div class="abs" data-fx="grow" data-t0="43.4" data-h="290" style="left:135px;bottom:0;width:100px;border-radius:18px 18px 6px 6px;background:#9B6BC4"></div>
+   <div class="abs" data-fx="grow" data-t0="43.7" data-h="430" style="left:270px;bottom:0;width:100px;border-radius:18px 18px 6px 6px;background:#C34DD6;box-shadow:0 0 30px rgba(195,77,214,.4)"></div>
+  </div>
+  <div class="el h" style="top:1150px;font-size:60px" data-in="43.13">এগিয়ে যাবে <span class="hl" data-hl="43.78">৯ নং ওয়ার্ড</span></div>
+ </div>
+</div>
+
+<!-- ===== S10 DARK · তাঁর কথায় : slogan quote ===== -->
+<div class="scene dark" data-s="44.8">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:200px" data-fx="beam" data-a="-18"></i><i class="beam" style="left:700px" data-fx="beam" data-a="18"></i></div>
+  <div class="el eyebrow" style="top:250px;font-size:34px" data-in="44.97">তাঁর কথায়</div>
+  <div class="el glowcard" style="left:90px;top:430px;width:900px;height:640px" data-in="45.3"></div>
+  <div class="el" style="left:130px;top:330px;font:800 260px/1 Montserrat;color:#E07BF0;text-shadow:0 0 30px rgba(195,77,214,.8)" data-in="45.3" data-a="pop" data-sfx="0">“</div>
+  <div class="el h" style="top:560px;font-size:72px" data-in="45.83"><span class="gpill" data-gp="45.83">সেবাই</span> আমার লক্ষ্য,</div>
+  <div class="el h" style="top:720px;font-size:62px" data-in="47.17">জনগণের পাশে থাকাই</div>
+  <div class="el h" style="top:840px;font-size:72px" data-in="48.46">আমার <span class="glow" data-gl="48.87">অঙ্গীকার</span></div>
+  <div class="el" style="left:0;right:130px;top:990px;text-align:right;font:600 32px/1 var(--font);color:#B9A9C6" data-in="49.0" data-sfx="0">— মোঃ রেদোয়ান পাটোয়ারী</div>
+ </div>
+</div>
+
+<!-- ===== S11 LIGHT · সৎ মানুষের পাশে দাঁড়ান ===== -->
+<div class="scene light" data-s="49.6">
+ <div class="stage">
+  <div class="el h" style="top:380px;font-size:88px;line-height:1.45" data-in="49.77">একজন <span class="hl" data-hl="50.18">সৎ মানুষের</span> পাশে দাঁড়ান</div>
+  <div class="el" style="left:0;right:0;top:860px;display:flex;justify-content:center;align-items:flex-end;gap:22px" data-in="50.5" data-sfx="0">
+   <svg class="el" style="position:relative" data-in="50.95" data-a="pop" width="90" height="130" viewBox="0 0 36 52"><circle cx="18" cy="10" r="8" fill="#B9A9C6"/><path d="M3 50V32a15 15 0 0 1 30 0v18z" fill="#B9A9C6"/></svg>
+   <svg class="el" style="position:relative" data-in="50.75" data-a="pop" data-sfx="0" width="100" height="144" viewBox="0 0 36 52"><circle cx="18" cy="10" r="8" fill="#9B6BC4"/><path d="M3 50V32a15 15 0 0 1 30 0v18z" fill="#9B6BC4"/></svg>
+   <svg class="el" style="position:relative" data-in="50.55" data-a="pop" width="140" height="202" viewBox="0 0 36 52"><circle cx="18" cy="10" r="8" fill="#C34DD6"/><path d="M3 50V32a15 15 0 0 1 30 0v18z" fill="#C34DD6"/></svg>
+   <svg class="el" style="position:relative" data-in="50.75" data-a="pop" data-sfx="0" width="100" height="144" viewBox="0 0 36 52"><circle cx="18" cy="10" r="8" fill="#9B6BC4"/><path d="M3 50V32a15 15 0 0 1 30 0v18z" fill="#9B6BC4"/></svg>
+   <svg class="el" style="position:relative" data-in="50.95" data-a="pop" data-sfx="0" width="90" height="130" viewBox="0 0 36 52"><circle cx="18" cy="10" r="8" fill="#B9A9C6"/><path d="M3 50V32a15 15 0 0 1 30 0v18z" fill="#B9A9C6"/></svg>
+  </div>
+ </div>
+</div>
+
+<!-- ===== S12 DARK · END CARD ===== -->
+<div class="scene dark" data-s="51.62" data-origin="540,960">
+ <div class="stage">
+  <div class="beams"><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:200px" data-fx="beam" data-a="-18"></i><i class="beam" style="left:700px" data-fx="beam" data-a="18"></i></div>
+  <div class="el eyebrow" style="top:120px;font-size:32px" data-in="51.77">১ নং শুহিলপুর ইউনিয়ন পরিষদ</div>
+  <div class="el" style="left:215px;top:250px;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,rgba(224,123,240,.38),rgba(224,123,240,0) 70%)" data-in="52.0" data-a="fade" data-sfx="0"></div>
+  <img class="el fadeb" src="img/cut_coat.png" style="left:250px;top:230px;width:580px" data-in="52.0">
+  <div class="el" style="left:0;right:0;margin:auto;top:900px;width:max-content" data-in="54.6"><span class="pill" style="background:#C34DD6;color:#fff;font-size:36px;padding:14px 30px">মেম্বার পদপ্রার্থী · ৯ নং ওয়ার্ড</span></div>
+  <div class="el big" style="left:0;right:0;top:985px;font-size:84px;color:#F4F0F8" data-in="56.72">মোঃ <span class="glow" data-gl="57.0">রেদোয়ান পাটোয়ারী</span></div>
+  <div class="el" style="left:0;right:0;top:1110px;text-align:center;font:600 32px/1.3 var(--font);color:#B9A9C6" data-in="57.6" data-sfx="0">বরিয়া, ডাকঘর: কৃষ্ণপুর · চান্দিনা, কুমিল্লা</div>
+  <div class="el" style="left:0;right:0;top:1170px;text-align:center;font:600 34px/1.3 var(--font);color:#E07BF0;font-style:italic" data-in="58.0" data-sfx="0">“সেবাই আমার লক্ষ্য, জনগণের পাশে থাকাই আমার অঙ্গীকার”</div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1260px;width:max-content;font:700 44px/1.3 var(--font)" data-in="58.63" data-sfx="sparkle"><span class="gpill" data-gp="58.8" style="padding:10px 34px">আপনাদের দোয়া ও সমর্থন প্রত্যাশী</span></div>
+  <div class="el" style="left:0;right:0;top:1500px;text-align:center;font:600 34px/1.3 var(--font);color:#B9A9C6" data-in="60.6" data-sfx="tick">প্রচারে: ৯ নং ওয়ার্ডের সর্বস্তরের জনগণ</div>
+ </div>
+</div>
+
+<div id="cap"><div class="t"></div></div>
+</div>
+
+<script>
+window.VIDEO={
+ end:64.5,
+ origin:[540,960],
+ revealRadius:2250,
+ host:null,
+ captions:{hideAt:60.45,maxWords:5},
+ logos:{},
+ extraCues:[[60.45,'riser'],[62.2,'bell']],
+};
+</script>
+<script src="data.js"></script>
+<script src="logos.js"></script>
+<script src="engine/engine.js"></script>
+<script>
+/* ballot paper drops into the box; bars grow upward */
+FX.drop=(el,t)=>{const t0=+el.dataset.t;const p=Math.min(1,Math.max(0,(t-t0)/.7));const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+ const q=Math.min(1,Math.max(0,(t-t0-.7)/.35));el.style.transform=`translateY(${-120+e*220+q*60}px) scaleY(${1-q*.6})`;el.style.opacity=t<t0-.3?0:1-q;};
+FX.grow=(el,t)=>{const p=Math.min(1,Math.max(0,(t-+el.dataset.t0)/.7));el.style.height=(+el.dataset.h*(1-Math.pow(1-p,3)))+'px';};
+</script>
+</body>
+</html>
