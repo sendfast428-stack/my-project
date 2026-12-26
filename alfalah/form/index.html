@@ -18,13 +18,13 @@ label i{font-style:normal;color:#b3261e}small{font-size:16px;color:#465f6a}
 .pick{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0 0 14px}.pick legend{margin-bottom:6px;padding:0}.pick label{display:flex;align-items:center;gap:8px;border:1px solid #9cc3d3;border-radius:6px;padding:6px 14px;min-height:48px;cursor:pointer}.pick label:has(:checked){background:#e3f3fb;border-color:#006b96}
 input[type=radio],input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:#006b96}
 ol{margin:0;padding-left:26px}li{margin:6px 0}.ok{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
-button,.btn{cursor:pointer}.p{background:#006b96;color:#fff;border-color:#006b96;font-size:21px;display:flex;align-items:center;justify-content:center;text-decoration:none}.s{margin-top:10px}
+button,.btn{cursor:pointer}.p{background:#006b96;color:#fff;border-color:#006b96;font-size:21px;display:flex;align-items:center;justify-content:center;text-decoration:none}.s{margin-top:10px}#wa{background:#0b7a3e;border-color:#0b7a3e}.warn{border:2px solid #b3261e;color:#b3261e;border-radius:6px;padding:8px 12px;margin:12px 0}
 :focus-visible{outline:3px solid #f2b632;outline-offset:2px}.msg{white-space:pre-line;background:#e3f3fb;border-radius:6px;padding:14px;margin:12px 0;overflow-wrap:anywhere}#err{color:#b3261e;margin-bottom:10px}
 </style></head><body>
 <header><img src="../logo.jpg" alt="সংগঠনের লোগো"><h1>বড়ইয়া কৃষ্ণপুর আল ফালাহ ঐক্য পরিষদ</h1><p>একটি সম্পূর্ণ অরাজনৈতিক সংগঠন, স্থাপিত ২০১৯</p><p>বড়ইয়া কৃষ্ণপুর, চান্দিনা, কুমিল্লা। ০১৮১৪-০৬৩০২৭</p></header>
 <main><h2 class="badge">সদস্য ফরম</h2>
 <form id="f" novalidate>
-<div class="card"><p>আসসালামু আলাইকুম। আমি অত্র সংগঠনের সদস্য হিসেবে নিচে আমার প্রয়োজনীয় তথ্য দিলাম।</p><small>লাল তারকা দেওয়া ঘরগুলো অবশ্যই পূরণ করবেন।</small></div>
+<div class="card"><p>আসসালামু আলাইকুম। আমি অত্র সংগঠনের সদস্য হিসেবে নিচে আমার প্রয়োজনীয় তথ্য দিলাম।</p><small>লাল তারকা দেওয়া ঘরগুলো অবশ্যই পূরণ করবেন।</small><p class="warn">পূরণ করা ফরম কোনো গ্রুপে দেবেন না। এতে আপনার মোবাইল নম্বর ও ঠিকানা সবাই দেখে ফেলবে। শেষের বোতাম চেপে সরাসরি WhatsApp-এ পাঠাবেন।</p></div>
 <div class="card"><h3>ব্যক্তিগত তথ্য</h3><fieldset class="pick"><legend>আপনি কি আগে থেকেই সদস্য? <i style="color:#b3261e">*</i></legend><label><input type="radio" name="old" value="আগের সদস্য">হ্যাঁ</label><label><input type="radio" name="old" value="নতুন সদস্য">না, নতুন</label></fieldset><div class="g" id="g1"></div></div>
 <div class="card"><h3>এখন কোথায় থাকেন</h3><fieldset class="pick"><legend>দেশে নাকি প্রবাসে? <i style="color:#b3261e">*</i></legend><label><input type="radio" name="loc" value="দেশে">দেশে</label><label><input type="radio" name="loc" value="প্রবাসে">প্রবাসে</label></fieldset><div class="g" id="abroad" hidden></div><div class="g" id="g2" style="margin-top:14px"></div></div>
 <div class="card"><h3>দেশের ঠিকানা ও শিক্ষা</h3><div class="g" id="g3"></div></div>
@@ -32,7 +32,7 @@ button,.btn{cursor:pointer}.p{background:#006b96;color:#fff;border-color:#006b96
 <label class="ok"><input type="checkbox" id="agree"><span>সংগঠনের সকল আইন কানুন মেনে চলার দৃঢ় প্রত্যয় নিয়ে আমি স্বেচ্ছায় ও স্বজ্ঞানে এই ফরম দিচ্ছি। <i>*</i></span></label>
 <label class="ok"><input type="checkbox" id="show"><span>সংগঠনের ওয়েবসাইটে আমার নাম ও চাঁদার হিসাব দেখানো যাবে।</span></label></div>
 <p id="err" role="alert"></p><button class="p">পরের ধাপ</button></form>
-<section class="card" id="done" hidden><h3>আর একটা ধাপ বাকি</h3><p>নিচের বোতামে চাপ দিলে WhatsApp খুলবে, সেখানে <b>Send</b> চাপলেই আপনার ফরম দায়িত্বশীলের কাছে পৌঁছে যাবে।</p><div class="msg" id="msg"></div><a class="btn p" id="wa" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a><button class="s" id="copy">কপি করে Messenger-এ দিন</button><button class="s" id="back">তথ্য ঠিক করুন</button><p id="note" role="status" style="margin-top:10px"></p></section>
+<section class="card" id="done" hidden><h3>আর একটা ধাপ বাকি</h3><p>নিচের বোতামে চাপ দিলে WhatsApp খুলবে, সেখানে <b>Send</b> চাপলেই আপনার ফরম দায়িত্বশীলের কাছে পৌঁছে যাবে।</p><p class="warn">পূরণ করা ফরম কোনো গ্রুপে দেবেন না। এতে আপনার মোবাইল নম্বর ও ঠিকানা সবাই দেখে ফেলবে। শুধু নিচের সবুজ বোতাম দিয়ে পাঠান।</p><div class="msg" id="msg"></div><a class="btn p" id="wa" target="_blank" rel="noopener">সরাসরি WhatsApp-এ পাঠান</a><button class="s" id="back">তথ্য ঠিক করুন</button></section>
 </main>
 <script>
 {
@@ -57,8 +57,7 @@ if(ab&&val('home')&&!/^(\+?88)?01[3-9]\d{8}$/.test(num('home')))return bad('দ�
 if(!$('agree').checked)return bad('নিয়মাবলী মেনে চলার ঘরে টিক দিন।',$('agree'));
 const out=i=>i=='mob'||i=='home'?num(i):i=='dob'?val(i).split('-').reverse().join('/'):val(i);
 const t=['*সদস্য ফরম*','বড়ইয়া কৃষ্ণপুর আল ফালাহ ঐক্য পরিষদ','',pick('old')+', '+pick('loc')+' থাকি',...use.filter(([i])=>val(i)).map(([i,l])=>l+': '+out(i)),'','নিয়মাবলী মেনে চলব: হ্যাঁ','ওয়েবসাইটে নাম ও হিসাব দেখানো যাবে: '+($('show').checked?'হ্যাঁ':'না')].join('\n');
-$('msg').textContent=t;$('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;$('note').textContent='';$('f').hidden=true;$('done').hidden=false;scrollTo(0,0)});
+$('msg').textContent=t;$('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;$('f').hidden=true;$('done').hidden=false;scrollTo(0,0)});
 $('back').addEventListener('click',()=>{$('done').hidden=true;$('f').hidden=false});
-$('copy').addEventListener('click',()=>navigator.clipboard.writeText($('msg').textContent).then(()=>$('note').textContent='কপি হয়েছে। এবার Messenger-এ দায়িত্বশীলের ইনবক্সে পেস্ট করে পাঠান, গ্রুপে নয়।',()=>$('note').textContent='কপি হয়নি, ওপরের লেখা চেপে ধরে কপি করুন।'));
 }
 </script></body></html>
