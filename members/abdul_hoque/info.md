@@ -13,3 +13,9 @@ Source: posters/banners Sayem sent (2026-12-26). Nothing here is invented; uncon
 - Do not use: the second leader's photo on the banners (not the candidate); poster_civility_request is a notice, not video material
 - Ask: profession, any past post, 1–2 real social works, party mention yes/no, symbol
 - A teenager holds the megaphone in work_meeting_crowd.jpg: guardian consent if used
+
+## Update 2026-12-26
+- Sayem confirms: a genuinely good person, many works for the union (more photos coming); title "বিশিষ্ট ব্যবসায়ী" approved
+- No symbol and no vote date in this video (documentary style, like the earlier reels)
+- New photos: villagers repairing a brick road, a tubewell being installed with the candidate present, the candidate with an elder (cropped from a phone screenshot; the sender's number was left out)
+- Script v2 line 9 (road repair, tubewell) is based on these photos: confirm they are his work
