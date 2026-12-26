@@ -16,3 +16,4 @@
 - 2026-12-20 · Election icons: use the bundled Lucide (ISC) / Tabler (MIT) SVGs in assets/icons, inlined so they take currentColor. New `thud` SFX for stamps and name reveals; closing sparkle/riser/bell/thud are boosted after the voice.
 - 2026-12-20 · Creator credit (Created by Sayem Jamil · Graphic Designer & Video Editor · WhatsApp, photo on top) goes after the candidate's end card, ~4 s, never mid-video.
 - 2026-12-23: Sayem's election landing page lives at landing/ (published to main:election/ → GitHub Pages). After every finished candidate video, add it to the page's samples and republish — see landing/README.md.
+- 2026-12-26: Word times: openai-whisper medium (weights from openaipublic.azureedge.net) gives poor Bangla text but usable onsets; snap timing.py's proportional word starts to the nearest whisper onset (±0.3 s). Chairman reel used a map scene inside the voice (Bangladesh > district > upazila > pin when the union is named) instead of a pre-roll.
