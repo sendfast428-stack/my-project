@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>সদস্য ফরম</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="সদস্য ফরম"><meta property="og:description" content="বড়ইয়া কৃষ্ণপুর আল ফালাহ ঐক্য পরিষদ"><meta property="og:image" content="https://sendfast428-stack.github.io/my-project/alfalah/logo.jpg"><link rel="icon" href="../logo.jpg">
+<style>
+/* Kalpurush: Md. Tanbin Islam Siyam, Avro Font Development Project. SIL Open Font License */
+@font-face{font-family:Kalpurush;src:url(../kalpurush.ttf);font-display:swap}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#cdeaf7;color:#10262f;font:19px/1.5 Kalpurush,"Noto Sans Bengali",sans-serif}
+header{background:#006b96;color:#fff;text-align:center;padding:20px 16px 34px;border-bottom:5px solid #1b93bd}
+header img{width:84px;height:84px;border-radius:50%}h1{font-size:clamp(27px,6vw,42px);line-height:1.2;margin:8px 0 2px;font-weight:400}p{margin:0}
+main{max-width:760px;margin:-24px auto 0;padding:0 14px 40px}
+.badge{display:block;width:max-content;margin:0 auto 14px;background:#174657;color:#fff;font-size:30px;line-height:1.3;padding:4px 26px;border-radius:8px;font-weight:400}
+.card{background:#fff;border-radius:10px;padding:20px 18px;margin-bottom:14px}h3{font-size:23px;font-weight:400;margin:0 0 10px;color:#006b96}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}label{display:grid;gap:4px;align-content:start}
+input,select,button,.btn{font:inherit;font-size:18px;min-height:48px;border-radius:6px;border:1px solid #9cc3d3;background:#fff;color:inherit;padding:6px 12px;width:100%}
+label i{font-style:normal;color:#b3261e}small{font-size:16px;color:#465f6a}
+.pick{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0 0 14px}.pick legend{margin-bottom:6px;padding:0}.pick label{display:flex;align-items:center;gap:8px;border:1px solid #9cc3d3;border-radius:6px;padding:6px 14px;min-height:48px;cursor:pointer}.pick label:has(:checked){background:#e3f3fb;border-color:#006b96}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:#006b96}
+ol{margin:0;padding-left:26px}li{margin:6px 0}.ok{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+button,.btn{cursor:pointer}.p{background:#006b96;color:#fff;border-color:#006b96;font-size:21px;display:flex;align-items:center;justify-content:center;text-decoration:none}.s{margin-top:10px}
+:focus-visible{outline:3px solid #f2b632;outline-offset:2px}.msg{white-space:pre-line;background:#e3f3fb;border-radius:6px;padding:14px;margin:12px 0;overflow-wrap:anywhere}#err{color:#b3261e;margin-bottom:10px}
+</style></head><body>
+<header><img src="../logo.jpg" alt="সংগঠনের লোগো"><h1>বড়ইয়া কৃষ্ণপুর আল ফালাহ ঐক্য পরিষদ</h1><p>একটি সম্পূর্ণ অরাজনৈতিক সংগঠন, স্থাপিত ২০১৯</p><p>বড়ইয়া কৃষ্ণপুর, চান্দিনা, কুমিল্লা। ০১৮১৪-০৬৩০২৭</p></header>
+<main><h2 class="badge">সদস্য ফরম</h2>
+<form id="f" novalidate>
+<div class="card"><p>আসসালামু আলাইকুম। আমি অত্র সংগঠনের সদস্য হিসেবে নিচে আমার প্রয়োজনীয় তথ্য দিলাম।</p><small>লাল তারকা দেওয়া ঘরগুলো অবশ্যই পূরণ করবেন।</small></div>
+<div class="card"><h3>ব্যক্তিগত তথ্য</h3><fieldset class="pick"><legend>আপনি কি আগে থেকেই সদস্য? <i style="color:#b3261e">*</i></legend><label><input type="radio" name="old" value="আগের সদস্য">হ্যাঁ</label><label><input type="radio" name="old" value="নতুন সদস্য">না, নতুন</label></fieldset><div class="g" id="g1"></div></div>
+<div class="card"><h3>এখন কোথায় থাকেন</h3><fieldset class="pick"><legend>দেশে নাকি প্রবাসে? <i style="color:#b3261e">*</i></legend><label><input type="radio" name="loc" value="দেশে">দেশে</label><label><input type="radio" name="loc" value="প্রবাসে">প্রবাসে</label></fieldset><div class="g" id="abroad" hidden></div><div class="g" id="g2" style="margin-top:14px"></div></div>
+<div class="card"><h3>দেশের ঠিকানা ও শিক্ষা</h3><div class="g" id="g3"></div></div>
+<div class="card"><h3>নিয়মাবলী</h3><ol><li>আমি নিজে সৎপথে চলবো এবং অন্যকেও সৎপথের দিকে আহ্বান করবো।</li><li>শরীয়তবিরোধী ও অসামাজিক কর্মকাণ্ড থেকে নিজে বিরত থাকবো এবং অন্যকেও বিরত রাখার চেষ্টা করবো।</li><li>আহলে সুন্নাহ ওয়াল জামাআতের মাসলাক ও মাযহাব (মত ও পথ)-এর ওপর অবিচল থাকবো।</li><li>শরীয়তের চার মূলনীতি- কিতাবুল্লাহ, সুন্নাতে রাসূলিল্লাহ, ইজমায়ে উম্মাহ এবং মুজতাহিদীনদের মতের পরিপন্থী কোনো মনগড়া ব্যাখ্যা প্রদান করবো না এবং তাতে সমর্থনও করবো না।</li><li>সংগঠনের সকল আদেশ-নিষেধ যথাযথভাবে মেনে চলবো।</li></ol><p style="margin-top:10px"><small>বিঃদ্রঃ শরীয়া ও সমাজ বিরোধী কর্মকাণ্ডের কারণে আহলে মজলিস আমাকে সংগঠন থেকে বহিষ্কার করার অধিকার রাখে। আমার ব্যক্তিগত কোনো অনৈতিক কর্মকাণ্ডের কারণে সংগঠন দায়বদ্ধ নয়।</small></p>
+<label class="ok"><input type="checkbox" id="agree"><span>সংগঠনের সকল আইন কানুন মেনে চলার দৃঢ় প্রত্যয় নিয়ে আমি স্বেচ্ছায় ও স্বজ্ঞানে এই ফরম দিচ্ছি। <i>*</i></span></label>
+<label class="ok"><input type="checkbox" id="show"><span>সংগঠনের ওয়েবসাইটে আমার নাম ও চাঁদার হিসাব দেখানো যাবে।</span></label></div>
+<p id="err" role="alert"></p><button class="p">পরের ধাপ</button></form>
+<section class="card" id="done" hidden><h3>আর একটা ধাপ বাকি</h3><p>নিচের বোতামে চাপ দিলে WhatsApp খুলবে, সেখানে <b>Send</b> চাপলেই আপনার ফরম দায়িত্বশীলের কাছে পৌঁছে যাবে।</p><div class="msg" id="msg"></div><a class="btn p" id="wa" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a><button class="s" id="copy">কপি করে Messenger-এ দিন</button><button class="s" id="back">তথ্য ঠিক করুন</button><p id="note" role="status" style="margin-top:10px"></p></section>
+</main>
+<script>
+{
+// nothing is stored on the site: the answers leave this page only in the message the person sends
+const WA='8801814063027',$=i=>document.getElementById(i),q=s=>document.querySelector(s);
+const F={g1:[['name','সদস্যের নাম',1],['father','পিতার নাম',1],['mother','মাতার নাম'],['dob','জন্ম তারিখ',0,'date'],['blood','রক্তের গ্রুপ',0,['','A+','A-','B+','B-','O+','O-','AB+','AB-','জানা নেই']],['nat','জাতীয়তা'],['rel','ধর্ম'],['job','পেশা']],
+abroad:[['country','কোন দেশে',1],['city','শহর বা এলাকা'],['home','দেশে পরিবারের মোবাইল',0,'tel'],['whose','দেশের নম্বরটি কার']],
+g2:[['mob','মোবাইল / WhatsApp নম্বর',1,'tel'],['msgr','Facebook / Messenger নাম বা লিংক'],['mail','ই-মেইল',0,'email']],
+g3:[['vill','গ্রাম',1],['post','ডাকঘর'],['upa','উপজেলা/থানা',1],['dist','জেলা',1],['inst','শিক্ষা প্রতিষ্ঠানের নাম'],['edu','শিক্ষাগত যোগ্যতা']]};
+for(const k in F)$(k).innerHTML=F[k].map(([i,l,r,t])=>`<label><span>${l}${r?' <i>*</i>':''}</span>${Array.isArray(t)?`<select id="${i}">${t.map(o=>`<option value="${o}">${o||'বাছুন'}</option>`).join('')}</select>`:`<input id="${i}" ${t=='date'?'type="date"':t=='tel'?'inputmode="tel"':t=='email'?'inputmode="email"':''} maxlength="120">`}${i=='mob'?'<small id="mh">যেমন 01712345678</small>':''}</label>`).join('');
+const all=Object.values(F).flat(),en=s=>s.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)),pick=n=>q(`[name=${n}]:checked`)?.value||'',val=i=>$(i).value.trim(),away=()=>pick('loc')=='প্রবাসে';
+const place=()=>{$('abroad').hidden=!away();$('mh').textContent=away()?'দেশের কোডসহ, যেমন +966501234567':'যেমন 01712345678'};
+const keep=()=>{try{sessionStorage.setItem('form',JSON.stringify([all.map(([i])=>[i,$(i).value]),pick('old'),pick('loc')]))}catch{}};
+try{const s=JSON.parse(sessionStorage.getItem('form'));if(s){s[0].forEach(([i,v])=>{if($(i))$(i).value=v});['old','loc'].forEach((n,k)=>{const r=[...document.getElementsByName(n)].find(r=>r.value==s[k+1]);if(r)r.checked=true})}}catch{}
+place();$('f').addEventListener('input',()=>{place();keep()});
+const bad=(t,el)=>{$('err').textContent=t;el?.focus();el?.scrollIntoView({block:'center'})};
+$('f').addEventListener('submit',ev=>{ev.preventDefault();$('err').textContent='';const ab=away();
+if(!pick('old'))return bad('আপনি আগের সদস্য কিনা জানান।',q('[name=old]'));if(!pick('loc'))return bad('দেশে নাকি প্রবাসে থাকেন, বাছুন।',q('[name=loc]'));
+const use=[...F.g1,...(ab?F.abroad:[]),...F.g2,...F.g3];for(const [i,l,r] of use)if(r&&!val(i))return bad(`"${l}" ঘরটি পূরণ করুন।`,$(i));
+const num=i=>en(val(i)).replace(/[\s()-]/g,''),m=num('mob');if(ab?!/^(\+|00)[1-9]\d{7,14}$/.test(m):!/^(\+?88)?01[3-9]\d{8}$/.test(m))return bad(ab?'প্রবাসের নম্বরটি দেশের কোডসহ লিখুন, যেমন +966501234567':'মোবাইল নম্বরটি ঠিক করুন, ১১ অঙ্কের হবে।',$('mob'));
+if(ab&&val('home')&&!/^(\+?88)?01[3-9]\d{8}$/.test(num('home')))return bad('দেশের মোবাইল নম্বরটি ঠিক করুন, ১১ অঙ্কের হবে।',$('home'));
+if(!$('agree').checked)return bad('নিয়মাবলী মেনে চলার ঘরে টিক দিন।',$('agree'));
+const out=i=>i=='mob'||i=='home'?num(i):i=='dob'?val(i).split('-').reverse().join('/'):val(i);
+const t=['*সদস্য ফরম*','বড়ইয়া কৃষ্ণপুর আল ফালাহ ঐক্য পরিষদ','',pick('old')+', '+pick('loc')+' থাকি',...use.filter(([i])=>val(i)).map(([i,l])=>l+': '+out(i)),'','নিয়মাবলী মেনে চলব: হ্যাঁ','ওয়েবসাইটে নাম ও হিসাব দেখানো যাবে: '+($('show').checked?'হ্যাঁ':'না')].join('\n');
+$('msg').textContent=t;$('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;$('note').textContent='';$('f').hidden=true;$('done').hidden=false;scrollTo(0,0)});
+$('back').addEventListener('click',()=>{$('done').hidden=true;$('f').hidden=false});
+$('copy').addEventListener('click',()=>navigator.clipboard.writeText($('msg').textContent).then(()=>$('note').textContent='কপি হয়েছে। এবার Messenger-এ দায়িত্বশীলের ইনবক্সে পেস্ট করে পাঠান, গ্রুপে নয়।',()=>$('note').textContent='কপি হয়নি, ওপরের লেখা চেপে ধরে কপি করুন।'));
+}
+</script></body></html>
