@@ -1,0 +1,132 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(assets/anek-bangla-bengali-800-normal.woff2);font-weight:800}
+@font-face{font-family:B;src:url(assets/anek-bangla-bengali-500-normal.woff2);font-weight:500}
+@font-face{font-family:L;src:url(assets/anek-bangla-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:L;src:url(assets/anek-bangla-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#1c1006;font-family:B,L}
+#v,.s{position:absolute;inset:0;overflow:hidden;width:1080px;height:1920px}.s{display:none}
+.a{position:absolute}.t{position:absolute;left:0;width:1080px;text-align:center;line-height:1.25;white-space:nowrap}.t>span{display:inline-block}
+.w{margin:0 .1em}.m{position:relative;padding:.12em .3em .02em;margin:0 .07em}.m i{position:absolute;inset:0;border-radius:22px;transform-origin:0 50%;box-shadow:0 12px 30px #0003}.m b{position:relative}
+.card{position:absolute;border-radius:44px;overflow:hidden;box-shadow:0 36px 80px #1e0e0066}.card img{width:100%;height:100%;object-fit:cover;display:block}
+img{display:block}
+</style><svg width=0 height=0 style="position:absolute"><filter id=mb x="-10%" width="120%" y="0" height="100%"><feGaussianBlur id=mg stdDeviation="0 0"/></filter></svg><div id=v></div>
+<script>
+const V=document.getElementById('v'),cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,back=x=>1+2.2*(x-1)**3+1.2*(x-1)**2;
+const SC=[],AN=[],Y='#ffc411',R='#d9231d',G='#1f9d49',K='#1c1006';
+const E=(par,html,css='')=>{const d=document.createElement('div');d.innerHTML=html;const e=d.firstElementChild;e.style.cssText+=';'+css;par.appendChild(e);return e};
+const an=f=>AN.push(f);
+function S(a,b,bg,tr){const e=E(V,'<div class=s></div>','background:'+bg);SC.push({e,a,b,tr});return e}
+function T(par,top,size,col,ws,o={}){const l=E(par,'<div class=t></div>',`top:${top}px;font-size:${size}px;color:${col};font-weight:${o.wt||800}`);
+ ws.forEach(([x,at,bg,fg])=>{if(bg){const e=E(l,`<span class=m><i></i><b>${x}</b></span>`,`color:${fg||'#fff'}`);e.firstChild.style.background=bg;const d=o.d||.36;
+  an(t=>{const k=io(p(t,at-.06,d));e.firstChild.style.transform=`scaleX(${k})`;e.lastChild.style.clipPath=`inset(-25% ${100-100*k}% -25% -5%)`;e.style.transform=`scale(${1+.07*Math.sin(Math.PI*p(t,at+d-.12,.3))})`;e.style.opacity=t<at-.06?0:1})}
+  else{const e=E(l,`<span class=w>${x}</span>`,fg?`color:${fg}`:'');an(t=>{const k=out(p(t,at-.06,.36));e.style.opacity=cl(k*1.4);e.style.transform=`translateY(${(1-k)*60}px) scale(${.86+.14*k})`;e.style.filter=k<1?`blur(${(1-k)*12}px)`:''})}});
+ if(o.out)an(t=>{const k=p(t,o.out,.22);l.style.opacity=1-k;l.style.transform=`translateY(${-50*k}px)`});return l}
+function rise(e,at,rot=0,o={}){an(t=>{const k=out(p(t,at,o.d||.65));e.style.opacity=cl(k*2.2);e.style.transform=`translate(${(1-k)*(o.x||0)}px,${(1-k)*(o.y??200)}px) rotate(${rot+(1-k)*(o.r??rot*2)}deg) scale(${(.9+.1*k)*(1+(o.z??.014)*Math.max(0,t-at))})`})}
+const card=(par,src,x,y,w,h,css='')=>E(par,`<div class=card><img src=assets/${src}></div>`,`left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}`);
+function stroke(par,d,col,w,at,dur){const s=E(par,`<svg class=a width=1080 height=1920 style="left:0;top:0"><path d="${d}" fill=none stroke=${col} stroke-width=${w} stroke-linecap=round pathLength=1 stroke-dasharray=1 /></svg>`);an(t=>{s.firstChild.style.strokeDashoffset=1-io(p(t,at,dur));s.style.opacity=t<at?0:1});return s}
+const rays=(par,cx,cy,op=.2)=>{let r='';for(let i=0;i<24;i++){const a=i*.2618;r+=`<path d="M1400 1400L${1400+1900*Math.cos(a)} ${1400+1900*Math.sin(a)}L${1400+1900*Math.cos(a+.11)} ${1400+1900*Math.sin(a+.11)}Z" fill=#fff fill-opacity=${op} />`}const e=E(par,`<svg class=a width=2800 height=2800>${r}</svg>`,`left:${cx-1400}px;top:${cy-1400}px`);an(t=>e.style.transform=`rotate(${t*6}deg)`)};
+const motes=(par,n,col)=>{for(let i=0;i<n;i++){const e=E(par,'<div class=a></div>',`width:${6+i*7%9}px;height:${6+i*7%9}px;border-radius:50%;background:${col}`);an(t=>{const x=(i*197)%1080+30*Math.sin(t*.7+i),y=1900-((i*311+t*(40+i*13%40))%1900);e.style.transform=`translate(${x}px,${y}px)`;e.style.opacity=.25+.3*Math.sin(t*1.7+i*2)})}};
+const dark='radial-gradient(circle at 50% 48%,#7d5d30,#2f1c0c 50%,#150b04 80%)';
+const floor=(par,x,y,w)=>E(par,'<div class=a></div>',`left:${x}px;top:${y}px;width:${w}px;height:70px;border-radius:50%;background:#1c100688;filter:blur(24px)`);
+
+// ---- A hook
+{const s=S(0,5.62,dark);floor(s,250,1590,580);const b=E(s,'<img class=a src=assets/plain.png>','left:215px;top:470px;height:1170px;width:auto;transform-origin:50% 60%');an(t=>b.style.transform=`scale(${1.0+.022*t})`);
+ E(s,'<div class=a></div>','inset:0;background:linear-gradient(#0000 55%,#150b04ee 88%)');
+ const bub=E(s,'<div class=a><svg width=940 height=300 style="position:absolute"><path d="M50 10H890Q930 10 930 50V200Q930 240 890 240H250L180 292 190 240H50Q10 240 10 200V50Q10 10 50 10Z" fill=#fffaf0 /></svg></div>','left:70px;top:215px;width:940px;height:300px;transform-origin:20% 100%');
+ an(t=>{const k=p(t,-.25,.4),q=p(t,2.45,.22);bub.style.transform=`scale(${(.6+.4*back(k))*(1-.15*q)})`;bub.style.opacity=1-q});
+ T(s,285,106,K,[['ভাই,',-.1],['একদম',.94],['খাঁটি!',1.32,G]],{out:2.45});
+ const st=`<svg width=560 height=560 viewBox="-280 -280 560 560"><circle r=262 fill=#fffaf0 /><circle r=262 fill=none stroke=#1f9d49 stroke-width=20 /><circle r=226 fill=none stroke=#1f9d49 stroke-width=6 stroke-dasharray="4 16" stroke-linecap=round /><text text-anchor=middle y=-18 font-family=B,L font-weight=800 font-size=124 fill=#1f9d49>১০০%</text><text text-anchor=middle y=132 font-family=B,L font-weight=800 font-size=124 fill=#1f9d49>খাঁটি</text></svg>`;
+ const P=['polygon(0 0,58% 0,46% 22%,57% 42%,43% 63%,54% 82%,45% 100%,0 100%)','polygon(57.7% 0,100% 0,100% 100%,44.7% 100%,53.7% 82%,42.7% 63%,56.7% 42%,45.7% 22%)'].map(c=>E(s,`<div class=a>${st}</div>`,`left:300px;top:760px;width:560px;height:560px;clip-path:${c}`));
+ an(t=>{const k=p(t,1.5,.18),c=p(t,4.1,.95),z=2.3-1.3*k**3;P.forEach((e,i)=>{e.style.opacity=k*(1-p(t,4.55,.45));e.style.transform=`translate(${(i?1:-1)*190*out(c)}px,${(i?780:640)*c*c}px) rotate(${-10+(i?30:-24)*c}deg) scale(${z})`});
+  const sh=t>1.68&&t<1.93?Math.sin(t*140)*10*(1.93-t)/.25:t>4.1&&t<4.5?Math.sin(t*130)*16*(4.5-t)/.4:0;s.firstChild.parentNode.style.translate=`${sh}px ${sh*.6}px`});
+ const q=E(s,'<div class=a>?</div>',`left:0;width:1080px;top:500px;text-align:center;font:800 900px/1 L;color:${R};text-shadow:0 30px 60px #0008`);an(t=>{const k=p(t,4.25,.55);q.style.opacity=cl(k*2);q.style.transform=`scale(${.4+.6*back(k)}) rotate(${-14*(1-k)+3*Math.sin(t*3)}deg)`});
+ T(s,265,105,'#fff',[['এই',2.7],['কথা',2.95],['শুনে',3.12]],{wt:500});T(s,1235,140,'#fff',[['কতবার',3.72]]);T(s,1405,190,'#fff',[['ঠকেছেন?',4.07,R]]);}
+// ---- B money / no pungency
+{const s=S(5.62,7.62,'radial-gradient(circle at 50% 45%,#8a5a22,#3a1f0a 55%,#1b0d04)','leak');
+ T(s,230,110,'#fff',[['টাকা',5.84],['দিলাম',6.05]],{wt:500});T(s,360,150,'#fff',[['খাঁটি',6.48,G],['জিনিসের',6.76]]);
+ const row=(n)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:4px dashed #c9b999;font-size:74px;font-weight:500"><span>${n}</span><svg width=74 height=74><circle cx=37 cy=37 r=35 fill=#1f9d49 /><path d="M20 38L33 51 55 26" fill=none stroke=#fff stroke-width=9 stroke-linecap=round /></svg></div>`;
+ const r=E(s,`<div class=a><div style="font-size:92px;font-weight:800;text-align:center;margin-bottom:16px">বাজারের রসিদ</div>${row('খাঁটি তেল')}${row('খাঁটি মধু')}${row('খাঁটি মসলা')}<svg width=760 height=40 style="position:absolute;left:0;bottom:-38px"><path d="M0 0H760${[...Array(20)].map((_,i)=>`L${760-i*38-19} 38L${760-i*38-38} 0`).join('')}Z" fill=#fffaf0 /></svg></div>`,`left:160px;top:700px;width:760px;padding:50px 60px 40px;background:#fffaf0;color:${K};filter:drop-shadow(0 30px 40px #0008)`);rise(r,5.7,-3,{y:500});
+ const pd=E(s,`<div class=a>টাকা শেষ!</div>`,`left:330px;top:1130px;width:560px;text-align:center;border:12px solid ${R};color:${R};border-radius:26px;font-size:110px;font-weight:800;line-height:1.35;background:#fffaf0dd;padding-top:14px`);an(t=>{const k=p(t,6.95,.16);pd.style.opacity=k;pd.style.transform=`rotate(-12deg) scale(${2.2-1.2*k**3})`});}
+{const s=S(7.62,10.06,dark,'whip');T(s,225,110,'#fff',[['বাসায়',7.73],['এসে',8.14],['দেখি,',8.38]],{wt:500});
+ floor(s,60,1500,520);const b=E(s,'<img class=a src=assets/plain.png>','left:75px;top:560px;height:980px');rise(b,7.6,0,{y:0,x:200,z:.01});
+ const g=E(s,`<div class=a><div style="font-size:72px;font-weight:800;text-align:center;color:#fff">ঝাঁজ</div><div style="position:relative;margin:14px auto 0;width:170px;height:620px;border-radius:85px;background:#0007;border:8px solid #fff3;overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(${Y},${R});transform-origin:0 100%"></div></div></div>`,'left:660px;top:610px;width:260px');rise(g,8.0,0,{y:120,z:0});const f=g.lastChild.firstChild;an(t=>f.style.transform=`scaleY(${.92-.86*io(p(t,8.95,.6))})`);
+ T(s,1375,170,'#fff',[['তেলে',8.89],['ঝাঁজ',9.2],['নেই',9.52,R]]);}
+// ---- C honey vs syrup
+{const s=S(10.06,13.58,'#2a1405','leak');
+ const half=(x,c1,c2,id)=>{const e=E(s,`<div class=a><svg width=540 height=1920 viewBox="0 0 540 1920"><defs><linearGradient id=${id} x2=0 y2=1><stop offset=0 stop-color=${c2} /><stop offset=1 stop-color=${c1} /></linearGradient><linearGradient id=${id}s><stop offset=0 stop-color=#fff0 /><stop offset=.3 stop-color=#fffc /><stop offset=.45 stop-color=#fff0 /></linearGradient></defs><rect width=540 height=1920 fill=#f6e8cb /><g class=dr><path d="M0 -900V560Q40 700 90 560Q110 500 140 560V900Q140 1000 200 1000T260 900V640Q290 560 320 640V1120Q320 1210 375 1210T430 1120V600Q450 520 480 570Q510 640 540 560V-900Z" fill=url(#${id}) /><path d="M160 520V890M340 600V1110" stroke=#fff stroke-opacity=.5 stroke-width=14 stroke-linecap=round /><ellipse cx=178 cy=940 rx=12 ry=20 fill=#fff8 /><ellipse cx=354 cy=1150 rx=12 ry=22 fill=#fff8 /></g></svg></div>`,`left:${x}px;top:0;width:540px;height:1920px;overflow:hidden`);return e};
+ const a=half(0,'#b85c04','#e8950f','ha'),b=half(540,'#b96006','#e99a16','hb');[a,b].forEach((e,i)=>an(t=>{e.querySelector('.dr').setAttribute('transform',`translate(0 ${-1000+940*out(p(t,9.95+i*.12,1.3))+14*(t-10)})`)}));
+ E(s,'<div class=a></div>','left:534px;top:0;width:12px;height:1920px;background:#fffaf0');
+ const l=T(s,250,170,'#fff',[['মধু?',10.27]]);l.style.width='540px';l.style.textShadow='0 8px 30px #5a2500aa';const r=T(s,215,84,'#fff',[['নাকি',10.72]]);r.style.left='540px';r.style.width='540px';const r2=T(s,325,92,'#fff',[['চিনির সিরা?',11.06,R]],{d:.5});r2.style.left='540px';r2.style.width='540px';r.style.textShadow=l.style.textShadow;
+ const tp=E(s,'<div class=a><svg width=1160 height=400 viewBox="0 0 1160 430" preserveAspectRatio=none><path d="M0 60L70 44 130 62 210 38 300 58 390 34 470 52 560 30 660 50 750 28 850 46 940 22 1040 42 1160 20V372L1080 390 990 370 900 396 800 376 700 402 610 382 500 408 400 388 300 412 200 392 100 416 0 398Z" fill=#fffaf0 /></svg></div>','left:-40px;top:1215px;filter:drop-shadow(0 18px 30px #0007)');an(t=>{const k=out(p(t,12.3,.5));tp.style.transform=`translateX(${(1-k)*1250}px) rotate(-1deg)`});
+ T(s,1315,150,K,[['সেটাও',12.54],['বুঝি না',12.82,Y,K]]);}
+// ---- D child's plate
+{const s=S(13.58,16.86,'radial-gradient(circle at 50% 55%,#6b3f1c,#241207 60%,#120803)','blur');
+ const c=card(s,'bharta.jpg',130,560,820,940,'border-radius:50px');rise(c,13.5,-2,{y:160,z:.03});E(s,'<div class=a></div>','inset:0;background:linear-gradient(#12080399,#0000 35%,#0000 60%,#120803dd 82%)');
+ T(s,220,112,'#fff',[['অথচ',13.82],['এই',14.17]],{wt:500});T(s,345,158,'#fff',[['খাবারটাই',14.37,Y,K]]);
+ T(s,1250,108,'#fff',[['তুলে',15.19],['দিই',15.42],['নিজের',15.6]],{wt:500});T(s,1385,170,'#fff',[['বাচ্চার প্লেটে',15.86,R]],{d:.5});}
+// ---- E wish
+{const s=S(16.86,21.95,'#120a04','blur');const g=E(s,'<div class=a></div>','left:-160px;top:260px;width:1400px;height:1400px;background:radial-gradient(#ffb800aa,#ffb8002a 42%,transparent 66%)');an(t=>g.style.transform=`scale(${.25+.35*out(p(t,17,2))+.5*io(p(t,20.2,1.3))})`);motes(s,22,'#ffd36a');
+ T(s,760,100,'#ffe9b8',[['আমরা',17.13],['তো',17.37]],{wt:500,out:18.6});T(s,885,130,'#fff',[['বেশি',17.5],['কিছু',17.76],['চাই না',18.0,'#ffffff22']],{out:18.6});
+ T(s,690,100,'#ffe9b8',[['শুধু',18.87],['চাই',19.22]],{wt:500});T(s,810,135,'#fff',[['জিনিসটা',19.92]]);T(s,960,210,Y,[['আসল',20.42],['<span style="font-size:.64em;color:#fff">হোক</span>',20.9]]);stroke(s,'M235 1235Q420 1198 640 1222',Y,16,20.7,.4);}
+// ---- F brand
+const sun='radial-gradient(circle at 50% 42%,#ffd84a,#ffc411 45%,#f7a900)';
+{const s=S(21.4,23.7,sun,'sun');rays(s,540,780);T(s,330,105,K,[['এই',21.6],['চাওয়া',21.8],['থেকেই',22.1]],{wt:500});
+ const l=E(s,'<img class=a src=assets/logo.png>','left:170px;top:560px;width:740px');an(t=>{const k=io(p(t,22.15,.65));l.style.clipPath=`inset(${100-100*k}% 0 0 0)`;l.style.transform=`translateY(${(1-k)*90}px)`});
+ T(s,1130,160,'#fff',[['কালের চাহিদা',22.76,K,Y]],{d:.55});}
+// ---- G products
+function prod(a,b,bg,l1,l2,build,fg){const s=S(a,b,bg,'whip');build(s);T(s,205,104,fg||'#4a2a06',l1,{wt:500});l2(s);return s}
+prod(23.7,26.07,'radial-gradient(circle at 50% 45%,#fff3cf,#ffd034 75%)',[['ভর্তার',23.87],['জন্য',24.15]],s=>T(s,1430,118,'#fff',[['খাঁটি সরিষার তেল',24.86,R]],{d:.75}),s=>{rays(s,400,850,.35);floor(s,130,1345,560);const b=E(s,'<img class=a src=assets/bottle.png>','left:130px;top:370px;height:1020px');rise(b,23.6,0,{y:0,x:300,z:.012});const c=card(s,'bharta.jpg',590,890,410,470,'border:12px solid #fff');rise(c,24.25,5);});
+prod(26.07,28.66,'radial-gradient(circle at 50% 45%,#ffe9c9,#f39a3d 80%)',[['তরকারির',26.24],['জন্য',26.7]],s=>{T(s,1235,125,K,[['হলুদ',27.28,Y,K],['আর',27.6]]);T(s,1435,140,'#fff',[['মরিচের গুঁড়া',27.86,R]],{d:.5})},s=>{const c=card(s,'spice.jpg',70,380,940,700);rise(c,26.0,-1.5);const d=E(s,'<div class=a style="filter:drop-shadow(0 24px 30px #3a120066)"><img src=assets/chaap.jpg style="width:430px;clip-path:circle(46.5% at 50% 49.5%)"></div>','left:600px;top:900px');an(t=>{const k=back(p(t,26.75,.5));d.style.opacity=cl(k*2);d.style.transform=`scale(${.5+.5*k}) rotate(${-40*(1-k)+t*3-80}deg)`});});
+prod(28.66,30.96,'radial-gradient(circle at 50% 45%,#fffaf0,#f3d592 85%)',[['রুটির',28.83],['জন্য',29.2]],s=>T(s,1430,145,'#fff',[['গমের লাল আটা',29.68,'#b4611b']],{d:.75}),s=>{const c=card(s,'atta.jpg',50,520,980,700);rise(c,28.6,1.2,{z:.025});});
+prod(30.96,33.62,'radial-gradient(circle at 50% 45%,#fbe9e4,#d08c7e 90%)',[['ভাতের',31.15],['জন্য',31.4]],s=>{T(s,1265,108,'#fff',[['আমন',32.15],['ধানের',32.45]]).style.textShadow='0 6px 26px #3a0a14cc';T(s,1405,175,'#fff',[['লাল চাল',32.85,'#7a1f33']],{d:.45})},s=>{const c=card(s,'rice.jpg',90,380,900,1000);rise(c,30.9,-1.5,{z:.025});});
+prod(33.62,35.98,'radial-gradient(circle at 50% 45%,#fdf6e6,#cfae74 90%)',[['চায়ের',33.81],['জন্য',34.15]],s=>T(s,1430,140,'#fff',[['আখের লাল চিনি',34.75,'#8a5a1c']],{d:.8}),s=>{const c=card(s,'sugar.jpg',170,380,740,1010);rise(c,33.56,1.5,{z:.025});});
+// ---- H triple
+{const s=S(35.98,40.02,'#2a1405','whip');const l0=T(s,150,96,'#fff',[['সাথে',36.1],['আরও আছে',36.25]],{wt:500});
+ [['honey.jpg',36.4,'চাকসহ মধু',36.53,'50% 35%',Y,K,.6,50,300,980,560,104],['coco2.jpg',37.7,'নারিকেল',37.8,'50% 40%','#fffaf0','#7a3a17',.4,50,885,480,690,84],['gur.jpg',38.5,'খেজুরের গুড়',39.0,'62% 50%','#b8480c','#fff',.6,550,885,480,690,76]].forEach(([im,at,tx,tt,pos,bg,fg,d,x,y,w,hh,fs],i)=>{const c=card(s,im,x,y,w,hh,'border-radius:36px');c.firstChild.style.objectPosition=pos;an(t=>c.firstChild.style.transform=`scale(${1.02+.03*Math.max(0,t-at)})`);rise(c,at,0,{y:i?500:0,x:i?0:900,z:0});const l=T(s,y+hh-fs*1.25-46,fs,'#fff',[[tx,tt,bg,fg]],{d});l.style.left=x+'px';l.style.width=w+'px'});}
+// ---- I outlet
+{const s=S(40.02,44.82,'#17120d','leak');const b=E(s,'<img class=a src=assets/shop.jpg>','left:-60px;top:560px;width:1200px;transform-origin:50% 25%');an(t=>b.style.transform=`scale(${1+.03*(t-40)})`);E(s,'<div class=a></div>','inset:0;background:linear-gradient(#17120d 28%,#17120d00 38%,#17120d00 52%,#17120d 67%)');
+ T(s,205,112,'#ffe9b8',[['নিজে দেখে',40.19,Y,K]],{d:.5});T(s,365,150,'#fff',[['কিনতে',40.73],['চান?',40.98]]);
+ const h=stroke(s,'M330 640C520 560 850 590 850 690S560 800 400 770S270 690 380 640',Y,12,41.6,.6);
+ const pin=E(s,`<svg class=a width=170 height=220 viewBox="0 0 170 220"><path d="M85 215C40 150 10 120 10 80a75 75 0 01150 0C160 120 130 150 85 215Z" fill=${R} /><circle cx=85 cy=80 r=30 fill=#fff /></svg>`,'left:455px;top:985px');an(t=>{const k=p(t,42.2,.45);pin.style.opacity=cl(k*3);pin.style.transform=`translateY(${-260*(1-back(k))}px)`});
+ T(s,1215,100,'#fff',[['নারায়ণগঞ্জের',42.2]],{wt:500});T(s,1335,175,'#fff',[['ধর্মগঞ্জে',42.88,R]],{d:.45});T(s,1590,88,'#ffe9b8',[['আমাদের',43.7],['আউটলেটে',44.08]],{wt:500});T(s,1080,1,'#0000',[]);}
+// ---- J delivery
+{const s=S(44.82,49.62,'#fefefe','whip');const b=E(s,'<img class=a src=assets/bag.jpg>','left:310px;top:385px;width:490px;transform-origin:62% 0');an(t=>{const k=out(p(t,44.9,.7));b.style.transform=`translateY(${(1-k)*-300}px) rotate(${1.6*Math.sin((t-45)*2.1)}deg)`;b.style.opacity=cl(k*2)});
+ T(s,200,120,K,[['দূরে',44.99],['থাকেন?',45.26,Y,K]]);
+ T(s,1345,100,K,[['সারা',45.86],['বাংলাদেশে',46.3]],{out:47.68}).style.textShadow='0 0 24px #fff,0 0 24px #fff,0 0 24px #fff';T(s,1475,150,'#fff',[['হোম ডেলিভারি',46.98,G]],{out:47.68});
+ const pn=E(s,'<div class=a></div>',`left:0;top:0;width:1080px;height:1920px;background:${sun}`);an(t=>pn.style.clipPath=`inset(${100-100*io(p(t,47.6,.45))}% 0 0 0)`);
+ T(s,390,150,K,[['অগ্রিম',47.91]]);const z=E(s,`<div class=a>৳০</div>`,`left:0;width:1080px;top:580px;text-align:center;font-size:520px;font-weight:800;line-height:1.25;color:${R}`);an(t=>{const k=p(t,48.3,.45);z.style.opacity=cl(k*2);z.style.transform=`scale(${.4+.6*back(k)})`});
+ T(s,1200,110,K,[['এক',48.4],['টাকাও',48.6]],{wt:500});T(s,1335,170,'#fff',[['লাগবে না',48.83,G]],{d:.45});}
+// ---- K welcome
+{const s=S(49.62,52.26,sun,'leak');rays(s,540,900);const g=[['rice.jpg',40,860,330,420,-6],['honey.jpg',710,860,330,420,6],['sugar.jpg',60,1240,300,330,5],['atta.jpg',720,1240,300,330,-5]];g.forEach(([im,x,y,w,h,r],i)=>rise(card(s,im,x,y,w,h,'border:10px solid #fff;border-radius:36px'),49.7+i*.1,r));
+ floor(s,330,1560,420);rise(E(s,'<img class=a src=assets/bottle.png>','left:345px;top:800px;height:810px'),49.6,0,{y:300});
+ T(s,205,112,K,[['কালের',49.77],['চাহিদা',50.08],['পরিবারে',50.47]]);T(s,370,92,K,[['আপনাকে',51.14]],{wt:500});T(s,490,205,'#fff',[['স্বাগতম',51.52,R]],{d:.5});}
+// ---- L follow + comment
+{const s=S(52.26,58.55,'radial-gradient(circle at 50% 40%,#fff6db,#ffdc78)','whip');
+ T(s,205,120,K,[['পেজটা',52.43],['ফলো',52.81,'#1769ff'],['করে',53.09],['রাখুন',53.3]]);
+ const c=E(s,`<div class=a><div style="display:flex;align-items:center;gap:36px"><div style="width:190px;height:190px;border-radius:50%;background:${Y};display:grid;place-items:center"><img src=assets/logo.png style="width:150px"></div><div><div style="font-size:80px;font-weight:800;line-height:1.2">কালের চাহিদা</div><div style="font-size:42px;font-weight:500;color:#7b6a52">ধর্মগঞ্জ, নারায়ণগঞ্জ</div></div></div><div class=fb style="margin-top:34px;border-radius:24px;text-align:center;font-size:66px;font-weight:800;line-height:1;padding:34px 0 22px"></div></div>`,`left:80px;top:440px;width:920px;background:#fff;border-radius:48px;padding:50px;color:${K};box-shadow:0 30px 70px #5a330633`);rise(c,52.35,0,{z:0});const fb=c.querySelector('.fb');
+ an(t=>{const on=t>=53.05;fb.textContent=on?'✓ ফলো করছেন':'+ ফলো করুন';fb.style.background=on?'#e3f3e7':'#1769ff';fb.style.color=on?'#15803a':'#fff';fb.style.transform=`scale(${1-.06*Math.sin(Math.PI*p(t,52.95,.25))})`});
+ const cu=E(s,'<svg class=a width=120 height=130 viewBox="0 0 60 65"><path d="M8 4L50 40 30 42 40 60 31 64 21 46 8 58Z" fill=#1c1006 stroke=#fff stroke-width=4 stroke-linejoin=round /></svg>','left:0;top:0');an(t=>{const k=io(p(t,52.45,.5)),q=p(t,53.45,.35);cu.style.transform=`translate(${1000-400*k+500*q}px,${1300-520*k+500*q}px)`;cu.style.opacity=1-q});
+ T(s,935,100,K,[['আর',53.89],['কমেন্টে',54.09],['বলুন তো…',54.4]],{wt:500});
+ const cm=E(s,`<div class=a></div>`,'left:60px;top:1075px;width:960px;height:530px;background:#fff;border-radius:48px;box-shadow:0 30px 70px #5a330633');rise(cm,54.3,0,{z:0});const ph=E(cm,'<div class=a>কমেন্ট লিখুন…</div>','left:60px;top:50px;font-size:80px;font-weight:500;color:#b9ab95');an(t=>ph.style.opacity=t<55.08?1:0);
+ T(s,1110,96,K,[['কোন',55.14],['জিনিসটা',55.4],['কিনে',55.75]]);T(s,1235,96,K,[['সবচেয়ে',56.28],['বেশি',56.83]],{wt:500});T(s,1365,140,'#fff',[['ঠকেছেন?',57.25,R]],{d:.5});}
+// ---- M end card
+{const s=S(58.55,99,sun,'sun');rays(s,540,700);const l=E(s,'<img class=a src=assets/logo.png>','left:190px;top:440px;width:700px');rise(l,58.75,0,{y:80,z:0});T(s,960,150,K,[['কালের',58.95],['চাহিদা',59.05]]);
+ const w=E(s,`<div class=a><svg width=84 height=84 viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.57 1 1 0 01-.25 1z" fill=#fff /></svg><span style="font:800 88px/1 L;padding-top:8px">01829-860058</span></div>`,`left:130px;top:1200px;width:820px;height:170px;border-radius:85px;background:#0b5a2a;color:#fff;display:flex;align-items:center;justify-content:center;gap:28px`);rise(w,59.15,0,{y:100,z:0});
+ T(s,1420,64,K,[['ধর্মগঞ্জ, পঞ্চবটি, নারায়ণগঞ্জ',59.3]],{wt:500});}
+
+const lk=E(V,'<div class=a></div>','inset:-300px;z-index:50;mix-blend-mode:screen;opacity:0;background:radial-gradient(circle at 30% 60%,#fff6dc,#ffb347 30%,#ff6a2b88 55%,transparent 75%)');
+SC.forEach((s,i)=>s.e.style.zIndex=i+1);
+window.fit=()=>document.querySelectorAll('.t').forEach(l=>{const s=l.closest('.s');s.style.display='block';const r=document.createRange();r.selectNodeContents(l);const max=l.offsetWidth>600?940:480;const sp=[...l.children];if(!sp.length)return;const w=sp.at(-1).offsetLeft+sp.at(-1).offsetWidth-sp[0].offsetLeft;if(w>max){l.style.fontSize=parseFloat(l.style.fontSize)*max/w+'px';}s.style.display='none'});
+const H=.22;
+window.render=t=>{document.body.style.background=t>23&&t<35.7||t>49.4?'#ffd766':t>35.7&&t<44.6?'#2a1405':t>44.6?'#ffffff':'#1c1006';let mb=0,leak=0,lkx=0;SC.forEach((s,i)=>{const n=SC[i+1],tr=s.tr,ntr=n&&n.tr;const pre=tr=='whip'?H:0,post=ntr=='whip'?H:ntr=='blur'?.3:ntr=='sun'?.8:0;
+  const A=s.a-pre,B=(n?n.a:99)+post;const on=t>=A&&t<B;s.e.style.display=on?'block':'none';if(!on)return;let x=0,f='',o=1,c='';
+  if(tr=='whip'){const k=io(p(t,s.a-H,2*H));x+=1080*(1-k);mb=Math.max(mb,Math.sin(Math.PI*p(t,s.a-H,2*H)))}
+  if(ntr=='whip'){x-=1080*io(p(t,n.a-H,2*H))}
+  if(tr=='blur'){const k=p(t,s.a,.35);o=k;f=k<1?`blur(${(1-k)*16}px)`:''}
+  if(tr=='sun'){const k=io(p(t,s.a,.6));c=k<1?`circle(${k*1300}px at 540px 960px)`:''}
+  if(tr=='leak'){const k=p(t,s.a-.3,.7);if(k>0&&k<1){leak=Math.sin(Math.PI*k);lkx=-500+1000*k}}
+  if(ntr=='leak'){const k=p(t,n.a-.3,.7);if(k>0&&k<1){leak=Math.sin(Math.PI*k);lkx=-500+1000*k}}
+  s.e.style.transform=x?`translateX(${x}px)`:'';s.e.style.filter=f;s.e.style.opacity=o;s.e.style.clipPath=c});
+ AN.forEach(f=>f(t));lk.style.opacity=leak;lk.style.transform=`translateX(${lkx}px) scale(1.5)`;
+ document.getElementById('mg').setAttribute('stdDeviation',`${mb*40} 0`);V.style.filter=mb>.03?'url(#mb)':''};
+</script>
