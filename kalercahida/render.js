@@ -1,0 +1,4 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const o=process.argv[2];const N=+process.argv[3],I=+process.argv[4];const only=process.argv[5];
+const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));await p.goto('file:///home/user/my-project/kalercahida/style_sample.html');await p.evaluate(()=>document.fonts.load('800 50px B','ক').then(()=>Promise.all([document.fonts.load('500 50px B','ক'),document.fonts.load('800 50px L','?'),document.fonts.load('500 50px L','?')])));
+const fs=only?only.split(',').map(x=>Math.round(x*30)):[...Array(510).keys()].filter(i=>i%N==I);
+for(const i of fs){await p.evaluate(t=>render(t),i/30);await p.screenshot({path:`${o}/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:94})}await b.close()})()
