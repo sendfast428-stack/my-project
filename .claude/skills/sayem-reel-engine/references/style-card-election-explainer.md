@@ -3,6 +3,10 @@
 Copied from: a 154 s chairman campaign reel Sayem sent (1000014724.mp4, 360×480, 3:4, 30 fps), whole video studied as 1 fps sheets + 6–12 fps close sheets.
 Only the MOTION ideas are taken. Colours stay Sayem's (Lavender Paper / Plum Night, or the candidate's poster colours when asked). No frames, footage, people, script lines or graphics of the reference go into our videos.
 
+## Sayem's rule for this card (2026-12-30)
+Use these kinds of animations in every upcoming election reel, matched to what the script says (road → road transformation, union/wards → map dive + ward network, projects → gears, etc.).
+Not a copy of the reference and no 3D needed: our own vector versions, cleaner and more professional than the reference, in Sayem's colours.
+
 ## In one sentence
 Every spoken idea gets its own small illustrated "explainer" object (map, road, gears, shield, umbrella, key, checklist, ballot box) that builds itself piece by piece exactly on the word, with soft dissolves between them and a two-line caption under it.
 
