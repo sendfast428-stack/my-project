@@ -36,3 +36,8 @@ No big talking-head footage, no fast flashy transitions, no heavy text walls —
 - The 3D-rendered village/road/island look (needs 3D renders). We rebuild in flat/isometric vector style.
 - Satellite imagery (licensed). We use our CC BY boundary map.
 - The music/sound feel (cannot hear it). We keep our soft synthesized SFX.
+
+## Update 2026-12-30: Sayem wants these scenes in REAL 3D, better than the reference
+- Proven: Three.js (npm `three`, MIT, local copy in members/_3d_test/) renders WebGL in our headless Chromium (~0.25 s per 1080×1920 frame with shadows).
+- Prototype: members/_3d_test/road.html — low-poly diorama village (houses with plum/lavender/coral roofs, trees, palms, pond with brick ghat), muddy road with puddles → puddles dry → asphalt laid in 3 steps → dashed centre line; slow camera dolly. Deterministic `window.setT(t)`; serve over http (module import), capture frame by frame.
+- Next: make 3D scenes embeddable in the reel (a canvas scene inside index.html driven by the engine clock), plus 3D gears, extruded union map (geojson → ExtrudeGeometry), ballot box, umbrella, stairs.
