@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>Jamal_Hossain_v2</title>
+<link rel="stylesheet" href="engine/engine.css"><style>
+#root{width:1080px;height:1920px}
+#cap{left:96px;right:96px;bottom:300px;height:150px;z-index:950}
+.h{left:96px;right:96px}
+.gdisc{position:relative;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 45%,rgba(245,197,66,.22));border:2px solid rgba(255,255,255,.7);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -12px 30px rgba(0,0,0,.18)}
+.gdisc::after{content:"";position:absolute;left:12%;right:12%;top:3%;height:20%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));z-index:3}
+.gfill{position:absolute;inset:26px;border-radius:50%;box-shadow:inset 0 0 40px rgba(0,0,0,.35);z-index:1}
+.gsheen,.vsheen{position:absolute;top:-20%;left:0;width:34%;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:translateX(-200%) rotate(20deg);z-index:2;pointer-events:none}
+.vcard{position:relative;border-radius:34px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 24px rgba(5,38,26,.25),0 40px 80px -24px rgba(5,38,26,.6)}
+.dark .vcard{border-color:rgba(245,197,66,.85);box-shadow:0 0 50px rgba(245,197,66,.25),0 40px 80px -24px rgba(0,0,0,.7)}
+.vtag{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:8px;padding:10px 20px 10px 14px;border-radius:999px;background:rgba(11,93,59,.88);color:#fff;font:700 30px/1 var(--font);z-index:3}
+.vtag svg{color:#F5C542}
+.frame{position:relative;background:#fff;padding:14px 14px 62px;border-radius:18px;box-shadow:0 6px 16px rgba(40,80,60,.16),0 34px 60px -20px rgba(5,38,26,.45)}
+.frame.nocap{padding:14px}
+.frame.dk{background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1.5px solid rgba(245,197,66,.6);box-shadow:0 0 50px rgba(245,197,66,.22),0 40px 70px -20px rgba(0,0,0,.6)}
+.frame .cap2{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:700 30px/1.2 var(--font);color:#0B5D3B}
+.frame.dk .cap2{color:#F5F9F2}
+.gt svg{position:relative;z-index:1}
+.chipR{display:flex;align-items:center;gap:20px;font:800 44px/1.2 var(--font);color:#0B5D3B;white-space:nowrap}
+.greet{display:flex;align-items:center;gap:16px;padding:20px 36px 20px 26px;border-radius:999px;background:#fff;box-shadow:var(--shadow);font:700 42px/1.3 var(--font);color:#0B5D3B;width:max-content}
+.greet svg{color:#D7263D;flex:none}.greet b{font-weight:800}
+.greet.dk{background:rgba(255,255,255,.08);border:1.5px solid rgba(245,197,66,.6);color:#F5F9F2}.greet.dk svg{color:#F5C542}
+.pillD{display:inline-block;padding:12px 32px;border-radius:999px;background:rgba(255,255,255,.08);border:1.5px solid rgba(245,249,242,.3);font:700 42px/1.3 var(--font);color:#F5F9F2}
+.namebar{background:linear-gradient(90deg,#D7263D,#B21E33);border-radius:22px;padding:16px 48px 22px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6),0 0 34px rgba(215,38,61,.45);font:800 92px/1.25 var(--font);color:#fff}
+.namebar.sm{font-size:50px;padding:12px 36px 16px;border-radius:18px}
+.lab{display:inline-block;font:800 54px/1.3 var(--font);color:#F5F9F2;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 40px}
+.lab.hot{color:#fff;background:#D7263D;border-color:rgba(255,255,255,.5)}.lab.gold{color:#0B3D27;background:#F5C542;border-color:#F5C542}
+.card3{width:290px;height:300px;border-radius:30px;background:linear-gradient(160deg,#fff,#F2F8F0);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font:800 48px/1.2 var(--font);color:#0B5D3B}
+.flip{transform-style:preserve-3d}
+.strike{position:relative;font:800 96px/1.2 var(--font);color:#4E6157;padding:0 10px}
+.strike::after{content:"";position:absolute;left:0;top:52%;height:10px;width:var(--w,0%);background:#D7263D;border-radius:5px}
+.xbadge{display:flex;width:110px;height:110px;border-radius:50%;background:#D7263D;color:#fff;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(215,38,61,.5)}
+s.redx{text-decoration-color:#D7263D;text-decoration-thickness:8px}
+.cal{width:500px;height:560px;border-radius:40px;background:#fff;box-shadow:var(--shadow),0 40px 80px -30px rgba(5,38,26,.5);overflow:hidden;perspective:1400px}
+.calh{height:130px;background:linear-gradient(90deg,#0B5D3B,#2E8B57);display:flex;align-items:center;justify-content:center;gap:16px;color:#fff;font:800 50px/1 var(--font)}.calh svg{color:#F5C542}
+.calb{position:relative;height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.calpg{position:absolute;inset:0;background:linear-gradient(180deg,#F5F9F2,#E6F0E3);transform-origin:50% 0;backface-visibility:hidden}
+.calnum{position:relative;font:800 190px/1 var(--font);color:#D7263D}.calsub{position:relative;font:800 56px/1.2 var(--font);color:#0B5D3B}
+.tok{width:150px;height:150px;border-radius:40px;background:linear-gradient(150deg,#2E8B57,#0B5D3B);color:#F5C542;font:800 90px/150px var(--font);text-align:center;box-shadow:0 20px 40px -12px rgba(11,93,59,.6),inset 0 2px 0 rgba(255,255,255,.4)}
+.phead{display:flex;align-items:center;gap:18px;padding:12px 28px 12px 12px;border-radius:999px;background:#0B5D3B;color:#fff;font:800 40px/1 var(--font);box-shadow:0 14px 30px -10px rgba(11,93,59,.6)}
+.phead.dk{background:rgba(245,197,66,.95);color:#0B3D27}
+.pnum{display:flex;width:68px;height:68px;border-radius:50%;background:#D7263D;color:#fff;align-items:center;justify-content:center;font-size:42px}
+.pdots{display:flex;gap:8px;margin-left:6px}.pdots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.3)}.pdots i.on{background:#F5C542}
+.phead.dk .pdots i{background:rgba(11,61,39,.25)}.phead.dk .pdots i.on{background:#D7263D}
+.tagS{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:999px;background:#fff;box-shadow:var(--shadow);font:700 36px/1.2 var(--font);color:#0B5D3B}
+.tagS svg{color:#D7263D}.tagS.dk{background:rgba(255,255,255,.1);border:1.5px solid rgba(245,249,242,.35);color:#F5F9F2}.tagS.dk svg{color:#F5C542}
+.nomore{display:flex;align-items:center;gap:14px;padding:18px 36px;border-radius:999px;background:#D7263D;color:#fff;font:700 44px/1.2 var(--font);box-shadow:0 18px 36px -12px rgba(215,38,61,.6)}.nomore b{color:#F5C542}
+.firstc{display:flex;align-items:center;gap:24px;width:440px;padding:30px 30px;border-radius:30px;background:rgba(255,255,255,.07);border:1.5px solid rgba(245,197,66,.55);font:700 44px/1.3 var(--font);color:#B5D3C0}
+.firstc svg{color:#F5C542;flex:none}.firstc b{font-size:70px;color:#F5F9F2}.firstc.red{border-color:rgba(215,38,61,.7)}.firstc.red svg{color:#D7263D}
+.bub{display:flex;align-items:center;gap:14px;padding:22px 34px;border-radius:40px 40px 40px 8px;background:#fff;box-shadow:var(--shadow);font:700 40px/1.2 var(--font);color:#0B5D3B}.bub svg{color:#2E8B57}
+.bub.r{border-radius:40px 40px 8px 40px;background:#0B5D3B;color:#fff}.bub.r svg{color:#F5C542}
+.rrow{display:flex;align-items:center;gap:20px;font:700 42px/1.2 var(--font);color:#0B5D3B;white-space:nowrap}
+.rn{display:flex;width:62px;height:62px;border-radius:50%;background:#0B5D3B;color:#F5C542;align-items:center;justify-content:center;font:800 36px/1 var(--font)}
+.ck{width:46px;height:46px;border-radius:14px;border:3px solid rgba(46,139,87,.4);display:flex;align-items:center;justify-content:center}
+.badge{z-index:900;display:flex;align-items:center;gap:16px;padding:10px 26px 10px 10px;border-radius:999px;background:rgba(8,38,26,.78);border:1.5px solid rgba(245,197,66,.55);box-shadow:0 12px 30px -10px rgba(0,0,0,.5);color:#F5F9F2}
+.badge b{display:block;font:800 30px/1.2 var(--font)}.badge span{display:block;font:600 21px/1.25 var(--font);color:#F5C542}
+.bph{position:relative;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2E8B57,#0B5D3B);overflow:hidden;flex:none}
+.bph img{position:absolute;left:-6px;top:4px;width:98px}
+.bring{position:absolute;inset:0;border-radius:50%;border:3px dashed rgba(245,197,66,.9)}
+.badge.cr{padding:8px 22px 8px 8px;background:rgba(8,38,26,.6)}.badge.cr b{font:700 24px/1.2 Montserrat}.badge.cr span{font:600 15px/1.2 Montserrat;letter-spacing:.12em;text-transform:uppercase;color:#B5D3C0}
+.bph.sm{width:60px;height:60px;border:2.5px solid #F5C542;background:#222}.bph.sm img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+.scene.dark::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 110%,rgba(215,38,61,.16),transparent 55%);pointer-events:none}
+</style></head><body>
+<div id="root">
+<div class="scene dark" data-s="0">
+ <div class="stage"><div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el" style="left:180px;top:290px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.30),rgba(245,197,66,0) 65%)" data-in="0.05" data-a="fade" data-sfx="0"></div>
+  <div class="el" style="left:190px;top:300px" data-in="0" data-a="fade" data-sfx="0"><div data-fx="orbit" data-t="0"><svg width="700" height="700" viewBox="0 0 700 700"><circle cx="350" cy="350" r="340" fill="none" stroke="rgba(245,249,242,.4)" stroke-width="3" stroke-dasharray="4 18" stroke-linecap="round"/><circle cx="350" cy="10" r="9" fill="#F5C542"/></svg></div></div>
+  <svg class="abs" style="left:202px;top:312px" width="676" height="676" viewBox="0 0 676 676"><circle data-draw="0.15,1.1" cx="338.0" cy="338.0" r="318" fill="none" stroke="#F5C542" stroke-width="6" stroke-linecap="round" transform="rotate(-90 338.0 338.0)" style="filter:drop-shadow(0 0 10px #F5C542)"/></svg>
+  <div class="el" style="left:240px;top:50px;width:600px;height:900px" data-in="0" data-sfx="0"><div data-fx="glassin" data-t="0.02" style="position:absolute;inset:0;transform-origin:50% 600px">
+  <div class="gdisc" style="position:absolute;left:0;top:300px;width:600px;height:600px"><i class="gfill" style="background:radial-gradient(circle at 50% 40%,#2E8B57,#0B5D3B 75%)"></i><i class="gsheen" data-fx="sheen" data-t="0.6"></i></div>
+  <div style="position:absolute;left:0;top:0;width:600px;height:900px;border-radius:0 0 300px 300px;overflow:hidden;z-index:2"><img data-fx="rise" data-t="0.05" src="img/cut_suit.png" style="position:absolute;left:-110px;top:181px;width:820px;height:727px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))"></div>
+ </div></div>
+  <div class="el" style="left:0;right:0;top:1035px;text-align:center;font:700 46px/1.3 var(--font);color:#F5C542;letter-spacing:.02em" data-in="0.1" data-sfx="0">বিসমিল্লাহির রাহমানির রাহিম</div>
+  <div class="el big" style="left:0;right:0;top:1110px;font-size:84px;color:#F5F9F2" data-in="2.57" data-sfx="0">আসসালামু <span class="glow" data-gl="3.09">আলাইকুম</span></div>
+  <div class="el" style="left:0;right:0;top:1230px;text-align:center;font:600 44px/1.3 var(--font);color:#B5D3C0" data-in="3.62" data-sfx="0">ওয়া রহমাতুল্লাহ</div>
+ </div>
+</div>
+<div class="scene light" data-s="5.02">
+ <div class="stage">
+  <div class="el" style="left:50px;top:230px" data-in="5.27" data-a="left" data-sfx="whoosh"><div class="vcard" data-fx="card3d" data-t="5.27" data-r="-2" style="width:500px;height:900px">
+ <img data-fx="seq" data-k="green" data-n="150" data-t="5.27" data-rate="0.95" src="seq/green/001.jpg" style="width:500px;height:900px;object-fit:cover;display:block"><div class="vtag"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg>হোসেনপুর</div><i class="vsheen" data-fx="sheen" data-t="5.67"></i></div></div>
+  <div class="el" style="left:600px;top:250px;width:430px;font:800 54px/1.25 var(--font);color:#0B5D3B" data-in="5.27">প্রিয় <span class="hl" data-hl="5.68">এলাকাবাসী</span></div>
+  <div class="el" style="left:600px;top:430px" data-in="5.68" data-a="left" data-sfx="tick"><div class="chipR"><div class="gt l" style="width:96px;height:96px;color:#0B5D3B"><svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg></div><span>হোসেনপুরবাসী</span></div></div><div class="el" style="left:600px;top:580px" data-in="7.32" data-a="left" data-sfx="tick"><div class="chipR"><div class="gt l" style="width:96px;height:96px;color:#0B5D3B"><svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg></div><span>মুরব্বিগণ</span></div></div><div class="el" style="left:600px;top:730px" data-in="8.18" data-a="left" data-sfx="tick"><div class="chipR"><div class="gt l" style="width:96px;height:96px;color:#0B5D3B"><svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg></div><span>ভাই-বোন</span></div></div><div class="el" style="left:600px;top:880px" data-in="9.55" data-a="left" data-sfx="tick"><div class="chipR"><div class="gt l" style="width:96px;height:96px;color:#0B5D3B"><svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg></div><span>যুবসমাজ</span></div></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1180px;width:max-content" data-in="10.53" data-sfx="chime"><div class="greet"><svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /> <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /> <path d="M12.5 15.5l2 2" /> <path d="M15 13l2 2" /> </svg><span>আন্তরিক <b class="hl" data-hl="12.23">সালাম ও শুভেচ্ছা</b></span></div></div>
+ </div>
+</div>
+<div class="scene dark" data-s="13.78">
+ <div class="stage"><div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el h" style="top:200px;font-size:50px;color:#B5D3C0" data-in="14.03">আজ এমন একজন মানুষের কথা</div>
+  <div class="el" style="left:0;right:0;margin:auto;top:290px;width:max-content;display:flex;gap:20px" data-in="17.46" data-a="pop" data-sfx="tick"><span class="pillD">আপনাদেরই <b class="glow" data-gl="17.46">পরিচিত</b></span><span class="pillD" style="opacity:1">আপনজন</span></div>
+  <svg class="abs" style="left:220px;top:440px" width="640" height="640" viewBox="0 0 640 640"><circle data-draw="16.65,1.3" cx="320.0" cy="320.0" r="300" fill="none" stroke="#F5C542" stroke-width="5" stroke-linecap="round" transform="rotate(-90 320.0 320.0)" style="filter:drop-shadow(0 0 10px #F5C542)"/></svg>
+  <div class="el" style="left:255px;top:245px;width:570px;height:800px" data-in="16.65" data-sfx="0"><div data-fx="glassin" data-t="16.669999999999998" style="position:absolute;inset:0;transform-origin:50% 515px">
+  <div class="gdisc" style="position:absolute;left:0;top:230px;width:570px;height:570px"><i class="gfill" style="background:radial-gradient(circle at 50% 40%,#2E8B57,#0B5D3B 75%)"></i><i class="gsheen" data-fx="sheen" data-t="19.6"></i></div>
+  <div style="position:absolute;left:0;top:0;width:570px;height:800px;border-radius:0 0 285px 285px;overflow:hidden;z-index:2"><img data-fx="rise" data-t="16.7" src="img/cut_wave.png" style="position:absolute;left:5px;top:198px;width:580px;height:610px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))"></div>
+ </div></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1100px;width:max-content" data-in="19.6" data-a="up" data-sfx="thud"><div class="namebar">মোঃ জামাল হোসেন</div></div>
+ </div>
+</div>
+<div class="scene dark" data-s="21.22">
+ <div class="stage">
+  <canvas id="c3_map0_214" class="abs" data-fx="three" data-k="map" data-t0="21.47" data-t1="25.46" data-final="0" width="1080" height="1180" style="left:0;top:180px;width:1080px;height:1180px"></canvas>
+  <div class="el" style="left:0;right:0;margin:auto;top:210px;width:max-content" data-in="21.47" data-sfx="tick"><span class="lab">কুমিল্লা · চান্দিনা</span></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1060px;width:max-content" data-in="21.89" data-a="pop" data-sfx="chime" data-out="25.36"><span class="lab hot">১০ নং গল্লাই ইউনিয়ন</span></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1170px;width:max-content" data-in="24.55" data-a="pop" data-sfx="pop" data-out="25.36"><span class="lab gold">৪ নং ওয়ার্ড</span></div>
+  <div class="el" style="left:0;right:0;top:0;bottom:0" data-in="25.46" data-a="fade" data-sfx="0"><div style="position:absolute;inset:0;background:rgba(10,30,20,.55)"></div></div>
+  <div class="el" style="left:80px;top:420px" data-in="25.46" data-sfx="thud"><div class="frame dk" data-fx="card3d" data-t="25.46" data-r="-2"><div style="width:920px;height:552px;overflow:hidden;border-radius:10px"><img data-fx="kb" data-t="25.46" src="img/nomination.jpg" style="width:920px;height:552px;object-fit:cover;object-position:50% 40%;display:block"></div><div class="cap2">মনোনয়নপত্র জমা</div></div></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1110px;width:max-content" data-in="25.88" data-a="pop" data-sfx="sparkle"><div class="namebar sm">মেম্বার পদপ্রার্থী · ৪ নং ওয়ার্ড</div></div>
+  <div class="abs" style="left:0;right:0;bottom:250px;text-align:center;font:500 20px/1 Montserrat;color:rgba(245,249,242,.45)">Map boundaries © geoBoundaries, CC BY 4.0</div>
+ </div>
+</div>
+<div class="scene light" data-s="26.85">
+ <div class="stage">
+  <div class="el h" style="top:240px;font-size:54px" data-in="27.1">মানুষের আসল পরিচয়</div>
+  <div class="el" style="left:0;right:0;margin:auto;top:360px;width:max-content;display:flex;gap:30px" data-in="28.38" data-sfx="0" data-out="30.369999999999997"><span class="strike" data-fx="strike" data-t="29.17">পদ</span><span class="strike" data-fx="strike" data-t="29.7">ক্ষমতা</span></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:520px;width:max-content" data-in="29.7" data-a="pop" data-sfx="0" data-out="30.369999999999997"><span class="xbadge"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></span></div>
+  <div class="el big" style="left:0;right:0;top:420px;font-size:92px" data-in="30.47" data-sfx="0"><span class="hl" data-hl="30.79">তার কাজে</span></div>
+  <div class="el" style="left:70px;top:760px" data-in="30.79" data-a="pop" data-float><div class="flip" data-fx="flipin" data-t="30.79"><div class="card3"><div class="gt l" style="width:130px;height:130px;color:#0B5D3B"><svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </svg></div><span>কাজে</span></div></div></div><div class="el" style="left:390px;top:760px" data-in="31.12" data-a="pop" data-float><div class="flip" data-fx="flipin" data-t="31.12"><div class="card3"><div class="gt l" style="width:130px;height:130px;color:#0B5D3B"><svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 10V9" /> <path d="M16.472 15a6 6 0 0 1-8.943 0" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /> </svg></div><span>ব্যবহারে</span></div></div></div><div class="el" style="left:710px;top:760px" data-in="33.26" data-a="pop" data-float><div class="flip" data-fx="flipin" data-t="33.26"><div class="card3"><div class="gt l" style="width:130px;height:130px;color:#D7263D"><svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /> <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /> <path d="M12.5 15.5l2 2" /> <path d="M15 13l2 2" /> </svg></div><span>বিপদে পাশে</span></div></div></div>
+ </div>
+</div>
+<div class="scene dark" data-s="34.25">
+ <div class="stage"><div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el" style="left:530px;top:220px" data-in="34.5" data-a="rise" data-sfx="whoosh"><div class="vcard" data-fx="card3d" data-t="34.5" data-r="2" style="width:500px;height:880px">
+ <img data-fx="seq" data-k="proc" data-n="152" data-t="34.5" data-rate="0.85" src="seq/proc/001.jpg" style="width:500px;height:880px;object-fit:cover;display:block"><div class="vtag"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg>জনসংযোগে</div><i class="vsheen" data-fx="sheen" data-t="34.9"></i></div></div>
+  <div class="el" style="left:60px;top:260px;width:450px;font:800 50px/1.3 var(--font);color:#F5F9F2" data-in="35.09">এই পরিচয়েই<br><span class="glow" data-gl="35.61">হোসেনপুরের</span><br>মানুষ তাঁকে চেনেন</div>
+  <div class="el" style="left:40px;top:600px" data-in="38.0" data-sfx="pop"><div class="frame dk" data-fx="card3d" data-t="38.0" data-r="-4"><div style="width:420px;height:290px;overflow:hidden;border-radius:10px"><img data-fx="kb" data-t="38.0" src="img/courtyard.jpg" style="width:420px;height:290px;object-fit:cover;object-position:50% 50%;display:block"></div><div class="cap2">এলাকাবাসীর সাথে</div></div></div>
+  <div class="el" style="left:60px;top:960px" data-in="39.28" data-sfx="pop"><div class="frame dk" data-fx="card3d" data-t="39.28" data-r="3"><div style="width:410px;height:290px;overflow:hidden;border-radius:10px"><img data-fx="kb" data-t="39.28" src="img/football.jpg" style="width:410px;height:290px;object-fit:cover;object-position:50% 50%;display:block"></div><div class="cap2">তরুণদের পাশে</div></div></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1330px;width:max-content" data-in="40.19" data-a="pop" data-sfx="chime"><div class="greet dk"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /> <path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /> <path d="m2 15 6 6" /> <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /> </svg><span>সুখে-দুঃখে <b class="gpill" data-gp="41.55">আগেও পাশে</b></span></div></div>
+ </div>
+</div>
+<div class="scene light" data-s="42.65">
+ <div class="stage">
+  <div class="el h" style="top:220px;font-size:52px" data-in="43.51">শুধু নির্বাচনের সময় <s class="redx">নয়</s></div>
+  <div class="el" style="left:290px;top:400px" data-in="44.97" data-a="pop" data-sfx="whoosh"><div class="cal"><div class="calh"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg><span>প্রতিদিন</span></div><div class="calb"><div class="calpg" data-fx="calflip" data-t="45.64"></div><span class="calnum" data-fx="count" data-t="45.64" data-to="365" data-d="1.8">১</span><span class="calsub">দিন</span></div></div></div>
+  <div class="el big" style="left:0;right:0;top:1060px;font-size:74px" data-in="45.64" data-sfx="0"><span class="hl" data-hl="46.06">বছরের প্রতিটি দিন</span></div>
+  <div class="el h" style="top:1200px;font-size:54px" data-in="46.75">আপনাদের পাশে</div>
+ </div>
+</div>
+<div class="scene dark" data-s="48.75">
+ <div class="stage"><div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el" style="left:140px;top:210px" data-in="49.0" data-sfx="pop"><div class="frame dk nocap" data-fx="card3d" data-t="49.0" data-r="-1"><div style="width:800px;height:600px;overflow:hidden;border-radius:10px"><img data-fx="kb" data-t="49.0" src="img/elders.jpg" style="width:800px;height:600px;object-fit:cover;object-position:50% 45%;display:block"></div></div></div>
+  <div class="el h" style="top:880px;font-size:46px;color:#B5D3C0" data-in="49.0">জীবনের এই পর্যায়ে এসে</div>
+  <div class="el big" style="left:0;right:0;top:960px;font-size:90px;color:#F5F9F2" data-in="50.56" data-sfx="thud">এটাই <span class="gpill" data-gp="52.04">শেষ নির্বাচন</span></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1130px;width:max-content" data-in="54.42" data-a="pop" data-sfx="0" data-out="56.8"><span class="pillD">ব্যক্তিগত চাওয়া-পাওয়া <b style="color:#D7263D">নেই</b></span></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1130px;width:max-content" data-in="56.9" data-a="pop" data-sfx="chime"><div class="greet dk"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg><span>একটাই চাওয়া: <b class="glow" data-gl="59.04">মানুষের সেবা</b></span></div></div>
+ </div>
+</div>
+<div class="scene light" data-s="59.92">
+ <div class="stage">
+  <div class="el eyebrow" style="top:330px;font-size:36px" data-in="60.47">আপনাদের সামনে</div>
+  <div class="el big" style="left:0;right:0;top:430px;font-size:104px" data-in="61.6" data-sfx="0">তাঁর <span class="hl" data-hl="61.9">পাঁচটি অঙ্গীকার</span></div>
+  <div class="el" style="left:90px;top:760px" data-in="61.9" data-a="pop" data-sfx="pop"><div class="tok" data-fx="spinin" data-t="61.9">১</div></div><div class="el" style="left:275px;top:760px" data-in="62.02" data-a="pop" data-sfx="0"><div class="tok" data-fx="spinin" data-t="62.02">২</div></div><div class="el" style="left:460px;top:760px" data-in="62.14" data-a="pop" data-sfx="pop"><div class="tok" data-fx="spinin" data-t="62.14">৩</div></div><div class="el" style="left:645px;top:760px" data-in="62.26" data-a="pop" data-sfx="0"><div class="tok" data-fx="spinin" data-t="62.26">৪</div></div><div class="el" style="left:830px;top:760px" data-in="62.38" data-a="pop" data-sfx="pop"><div class="tok" data-fx="spinin" data-t="62.38">৫</div></div>
+ </div>
+</div>
+<div class="scene light" data-s="63.55">
+ <div class="stage">
+  <div class="el" style="left:0;right:0;margin:auto;top:200px;width:max-content" data-in="63.8" data-a="pop" data-sfx="chime"><div class="phead"><span class="pnum">১</span><span>অঙ্গীকার</span><span class="pdots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
+  <div class="el h" style="top:300px;font-size:58px;" data-in="63.949999999999996">পরিষদের সেবায় <span class="hl" data-hl="67.44">সরকারি ফি-ই যথেষ্ট</span></div>
+  <canvas id="c3_fee0_641" class="abs" data-fx="three" data-k="fee" data-t0="64.11" data-t1="72.97" data-final="0" width="1080" height="1000" style="left:0;top:380px;width:1080px;height:1000px"></canvas>
+  <div class="el" style="left:0;right:0;margin:auto;top:395px;width:max-content" data-in="64.11" data-a="pop" data-sfx="tick"><span class="tagS"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /> <path d="M15 12h.01" /> <path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /> <path d="M9 12h.01" /> </svg>জন্মনিবন্ধনসহ সব সেবা</span></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1330px;width:max-content" data-in="68.46" data-a="pop" data-sfx="thud"><div class="nomore"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>বাড়তি টাকা নয় · <b>কড়া নজর</b></div></div>
+ </div>
+</div>
+<div class="scene light" data-s="73.22">
+ <div class="stage">
+  <div class="el" style="left:0;right:0;margin:auto;top:200px;width:max-content" data-in="73.47" data-a="pop" data-sfx="chime"><div class="phead"><span class="pnum">২</span><span>অঙ্গীকার</span><span class="pdots"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div></div>
+  <div class="el h" style="top:300px;font-size:58px;" data-in="73.62">সরকারি সহায়তা <span class="hl" data-hl="76.4">স্বচ্ছভাবে</span></div>
+  <canvas id="c3_sacks0_737" class="abs" data-fx="three" data-k="sacks" data-t0="73.78" data-t1="80.07" data-final="0" width="1080" height="1000" style="left:0;top:380px;width:1080px;height:1000px"></canvas>
+  <div class="el" style="left:0;right:0;margin:auto;top:1330px;width:max-content" data-in="78.04" data-a="pop" data-sfx="chime"><div class="greet"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /> <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /> <path d="M12.5 15.5l2 2" /> <path d="M15 13l2 2" /> </svg><span>প্রকৃত <b class="hl" data-hl="78.81">অসহায় মানুষের</b> হাতে</span></div></div>
+ </div>
+</div>
+<div class="scene dark" data-s="80.32">
+ <div class="stage">
+  <canvas id="c3_road0_805" class="abs" data-fx="three" data-k="road" data-t0="80.57" data-t1="87.27" data-final="0" width="1080" height="1760" style="left:0;top:160px;width:1080px;height:1760px"></canvas>
+  <div class="abs" style="left:0;right:0;bottom:0;height:1000px;background:linear-gradient(180deg,rgba(6,30,20,0),rgba(6,30,20,.92) 45%)"></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:200px;width:max-content" data-in="80.57" data-a="pop" data-sfx="chime"><div class="phead dk"><span class="pnum">৩</span><span>অঙ্গীকার</span><span class="pdots"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></div></div>
+  <div class="el h" style="top:300px;font-size:58px;color:#F5F9F2" data-in="80.72"></div>
+  <div class="el" style="left:640px;top:1090px" data-in="81.3" data-sfx="0"><div class="el" style="left:0px;top:0px" data-in="81.3" data-a="left" data-sfx="whoosh"><div class="vcard" data-fx="card3d" data-t="81.3" data-r="-2" style="width:370px;height:300px">
+ <img data-fx="seq" data-k="road" data-n="152" data-t="81.3" data-rate="1.0" src="seq/road/001.jpg" style="width:370px;height:300px;object-fit:cover;display:block"><div class="vtag"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg>৪ নং ওয়ার্ড</div><i class="vsheen" data-fx="sheen" data-t="81.7"></i></div></div></div>
+  <div class="el" style="left:60px;top:1110px;width:560px;font:800 50px/1.3 var(--font);color:#F5F9F2" data-in="82.28"><span class="gpill" data-gp="82.28">রাস্তাঘাট</span> আর<br>অসমাপ্ত কাজ শেষ করতে</div>
+  <div class="el" style="left:60px;top:1290px" data-in="85.28" data-a="left" data-sfx="tick"><span class="tagS dk"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /> </svg>সংশ্লিষ্ট দপ্তরে লেগে থাকা</span></div>
+ </div>
+</div>
+<div class="scene light" data-s="87.48">
+ <div class="stage">
+  <div class="el" style="left:0;right:0;margin:auto;top:200px;width:max-content" data-in="87.73" data-a="pop" data-sfx="chime"><div class="phead"><span class="pnum">৪</span><span>অঙ্গীকার</span><span class="pdots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div></div>
+  <div class="el h" style="top:300px;font-size:58px;" data-in="87.88000000000001">অসহায়, গৃহহীন ও <span class="hl" data-hl="89.37">অসুস্থদের</span> জন্য</div>
+  <canvas id="c3_fund0_880" class="abs" data-fx="three" data-k="fund" data-t0="88.06" data-t1="94.47" data-final="0" width="1080" height="1000" style="left:0;top:380px;width:1080px;height:1000px"></canvas>
+  <div class="el" style="left:0;right:0;margin:auto;top:1330px;width:max-content" data-in="91.06" data-a="pop" data-sfx="sparkle"><div class="greet"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /> </svg><span>নিজের উদ্যোগে <b class="hl" data-hl="92.36">সহায়তা তহবিল</b></span></div></div>
+ </div>
+</div>
+<div class="scene light" data-s="94.58">
+ <div class="stage">
+  <div class="el" style="left:0;right:0;margin:auto;top:200px;width:max-content" data-in="94.83" data-a="pop" data-sfx="chime"><div class="phead"><span class="pnum">৫</span><span>অঙ্গীকার</span><span class="pdots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div></div>
+  <div class="el h" style="top:300px;font-size:58px;" data-in="94.98"><span class="hl" data-hl="95.22">দিন</span> কিংবা <span class="hl" data-hl="96.27">রাতে</span>, সবার পাশে</div>
+  <canvas id="c3_umbrella0_948" class="abs" data-fx="three" data-k="umbrella" data-t0="94.83" data-t1="100.43" data-final="0" width="1080" height="1000" style="left:0;top:380px;width:1080px;height:1000px"></canvas>
+  <div class="el" style="left:70px;top:560px" data-in="96.66" data-a="left" data-sfx="tick"><span class="tagS">ধর্ম-বর্ণ</span></div>
+  <div class="el" style="right:70px;top:560px" data-in="97.44" data-a="pop" data-sfx="tick"><span class="tagS">দল-মত</span></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1330px;width:max-content" data-in="98.22" data-a="pop" data-sfx="chime"><div class="greet"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" /> <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M17 10h2a2 2 0 0 1 2 2v1" /> <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M3 13v-1a2 2 0 0 1 2 -2h2" /> </svg><span><b class="hl" data-hl="98.22">নির্বিশেষে</b> সবার পাশে</span></div></div>
+ </div>
+</div>
+<div class="scene dark" data-s="100.58">
+ <div class="stage"><div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el" style="left:50px;top:230px" data-in="100.83" data-a="left" data-sfx="whoosh"><div class="vcard" data-fx="card3d" data-t="100.83" data-r="-2" style="width:500px;height:900px">
+ <img data-fx="seq" data-k="lane" data-n="150" data-t="100.83" data-rate="0.9" src="seq/lane/001.jpg" style="width:500px;height:900px;object-fit:cover;display:block"><div class="vtag"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg>হোসেনপুর</div><i class="vsheen" data-fx="sheen" data-t="101.23"></i></div></div>
+  <div class="el" style="left:590px;top:330px;width:440px;font:700 44px/1.3 var(--font);color:#B5D3C0" data-in="100.83">কারণ তাঁর কাছে</div>
+  <div class="el" style="left:590px;top:430px" data-in="102.19" data-a="pop" data-sfx="0"><div class="firstc"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg><span>সবার আগে<br><b class="glow" data-gl="102.91">মানুষ</b></span></div></div>
+  <div class="el" style="left:590px;top:720px" data-in="103.62" data-a="pop" data-sfx="0"><div class="firstc red"><svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg><span>সবার আগে<br><b class="glow" data-gl="104.35">মানবতা</b></span></div></div>
+ </div>
+</div>
+<div class="scene light" data-s="105.12">
+ <div class="stage">
+  <div class="el" style="left:90px;top:220px" data-in="105.37" data-sfx="pop"><div class="frame" data-fx="card3d" data-t="105.37" data-r="-1"><div style="width:900px;height:620px;overflow:hidden;border-radius:10px"><img data-fx="kb" data-t="105.37" src="img/leaflets.jpg" style="width:900px;height:620px;object-fit:cover;object-position:50% 50%;display:block"></div><div class="cap2">এলাকাবাসীর মাঝে</div></div></div>
+  <div class="el" style="left:120px;top:960px" data-in="106.53" data-a="pop" data-sfx="pop"><div class="bub"><svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> </svg><span>আমার কথা…</span></div></div>
+  <div class="el" style="left:560px;top:1010px" data-in="108.51" data-a="pop" data-sfx="pop"><div class="bub r"><svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> </svg><span>আমাদের সমস্যা…</span></div></div>
+  <div class="el big" style="left:0;right:0;top:1170px;font-size:72px" data-in="106.88" data-sfx="0"><span class="hl" data-hl="106.88">নির্দ্বিধায়</span> বলুন</div>
+ </div>
+</div>
+<div class="scene dark" data-s="110.38">
+ <div class="stage"><div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el h" style="top:250px;font-size:56px;color:#B5D3C0" data-in="110.63">নির্বাচন মানে</div>
+  <div class="el" style="left:0;right:0;top:0;bottom:0" data-in="111.62" data-out="113.55" data-sfx="0">
+   <div class="el" style="left:445px;top:420px" data-in="111.62" data-a="pop" data-sfx="pop"><div class="gt d" style="width:190px;height:190px;color:#F5C542"><svg xmlns="http://www.w3.org/2000/svg" width="106" height="106" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /> </svg></div></div>
+   <div class="el big" style="left:0;right:0;top:680px;font-size:86px;color:#F5F9F2" data-in="111.97" data-sfx="0">পদের প্রতিযোগিতা <s class="redx">নয়</s></div>
+  </div>
+  <div class="el" style="left:445px;top:420px" data-in="113.55" data-a="pop" data-sfx="chime"><div class="gt d" style="width:190px;height:190px;color:#D7263D"><svg xmlns="http://www.w3.org/2000/svg" width="106" height="106" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /> <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /> <path d="M12.5 15.5l2 2" /> <path d="M15 13l2 2" /> </svg></div></div>
+  <div class="el big" style="left:0;right:0;top:680px;font-size:96px;color:#F5F9F2" data-in="113.84" data-sfx="0">মানুষের <span class="gpill" data-gp="114.26">সেবার দায়িত্ব</span></div>
+ </div>
+</div>
+<div class="scene light" data-s="115.62">
+ <div class="stage">
+  <div class="el h" style="top:240px;font-size:58px" data-in="115.87">তাঁর অঙ্গীকারগুলো <span class="hl" data-hl="116.78">বিবেচনা করুন</span></div>
+  <div class="el" style="left:110px;top:400px" data-in="116.15" data-a="left" data-sfx="0"><div class="rrow"><i class="ck" data-fx="check" data-t="116.35"></i><span class="rn">১</span>সরকারি ফি-এর বাইরে বাড়তি টাকা নয়</div></div><div class="el" style="left:110px;top:520px" data-in="116.37" data-a="left" data-sfx="0"><div class="rrow"><i class="ck" data-fx="check" data-t="116.57"></i><span class="rn">২</span>সহায়তা স্বচ্ছভাবে প্রকৃত অসহায়ের হাতে</div></div><div class="el" style="left:110px;top:640px" data-in="116.59" data-a="left" data-sfx="0"><div class="rrow"><i class="ck" data-fx="check" data-t="116.79"></i><span class="rn">৩</span>রাস্তাঘাট ও অসমাপ্ত কাজ</div></div><div class="el" style="left:110px;top:760px" data-in="116.81" data-a="left" data-sfx="0"><div class="rrow"><i class="ck" data-fx="check" data-t="117.01"></i><span class="rn">৪</span>নিজ উদ্যোগে সহায়তা তহবিল</div></div><div class="el" style="left:110px;top:880px" data-in="117.03" data-a="left" data-sfx="0"><div class="rrow"><i class="ck" data-fx="check" data-t="117.23"></i><span class="rn">৫</span>দিন-রাত, সবার পাশে</div></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1060px;width:max-content" data-in="118.07" data-a="pop" data-sfx="chime"><div class="greet"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /> </svg><span>নিজের <b class="hl" data-hl="118.42">বিবেক দিয়ে</b> সিদ্ধান্ত নিন</span></div></div>
+ </div>
+</div>
+<div class="scene dark" data-s="120.28">
+ <div class="stage">
+  <canvas id="c3_road1_1205" class="abs" data-fx="three" data-k="road" data-t0="120.53" data-t1="125.57" data-final="1" width="1080" height="1760" style="left:0;top:160px;width:1080px;height:1760px"></canvas>
+  <div class="abs" style="left:0;right:0;bottom:0;height:1000px;background:linear-gradient(180deg,rgba(6,30,20,0),rgba(6,30,20,.92) 45%)"></div>
+  <div class="el h" style="top:220px;font-size:56px;color:#F5F9F2" data-in="120.53">আসুন, সবাই মিলে গড়ে তুলি</div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1130px;width:max-content;display:flex;gap:18px" data-in="122.55" data-sfx="0">
+   <span class="el pillD" data-in="122.55" data-a="pop" data-sfx="pop" style="position:relative">শান্তিপূর্ণ</span><span class="el pillD" data-in="123.35" data-a="pop" data-sfx="pop" style="position:relative">সুন্দর</span><span class="el pillD" data-in="124.22" data-a="pop" data-sfx="pop" style="position:relative">উন্নত</span></div>
+  <div class="el big" style="left:0;right:0;top:1250px;font-size:90px;color:#F5F9F2" data-in="124.67" data-sfx="thud"><span class="gpill" data-gp="124.67">৪ নং ওয়ার্ড</span></div>
+ </div>
+</div>
+<div class="scene dark" data-s="125.82">
+ <div class="stage"><div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el" style="left:60px;top:330px" data-in="126.07" data-sfx="pop"><div class="frame dk nocap" data-fx="card3d" data-t="126.07" data-r="0"><div style="width:960px;height:425px;overflow:hidden;border-radius:10px"><img data-fx="kb" data-t="126.07" src="img/group_wide.jpg" style="width:960px;height:425px;object-fit:cover;object-position:50% 40%;display:block"></div></div></div>
+  <div class="el" style="left:465px;top:860px" data-in="126.07" data-a="pop" data-sfx="sparkle"><div class="gt d" style="width:150px;height:150px;color:#F5C542"><svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 5h4" /> <path d="M20 3v4" /> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></div></div>
+  <div class="el" style="left:90px;right:90px;top:1060px;text-align:center;font:italic 700 50px/1.45 var(--font);color:#F5F9F2" data-in="126.07" data-sfx="0">আল্লাহ তায়ালা প্রিয় <span class="glow" data-gl="127.7">হোসেনপুরকে</span> শান্তি ও <span class="glow" data-gl="129.13">সম্প্রীতির</span> জনপদ হিসেবে গড়ে তোলার তাওফিক দান করুন</div>
+ </div>
+</div>
+<div class="scene light" data-s="132.78" data-origin="540,960">
+ <div class="stage">
+  <div class="el eyebrow" style="top:90px;font-size:32px" data-in="132.93">১০ নং গল্লাই ইউনিয়ন পরিষদ নির্বাচন</div>
+  <svg class="abs" style="left:234px;top:214px" width="612" height="612" viewBox="0 0 612 612"><circle data-draw="133.08,1.0" cx="306.0" cy="306.0" r="286" fill="none" stroke="#D7263D" stroke-width="6" stroke-linecap="round" transform="rotate(-90 306.0 306.0)" style="filter:drop-shadow(0 0 10px #D7263D)"/></svg>
+  <div class="el" style="left:270px;top:30px;width:540px;height:760px" data-in="132.83" data-sfx="0"><div data-fx="glassin" data-t="132.85000000000002" style="position:absolute;inset:0;transform-origin:50% 490px">
+  <div class="gdisc" style="position:absolute;left:0;top:220px;width:540px;height:540px"><i class="gfill" style="background:radial-gradient(circle at 50% 40%,#2E8B57,#0B5D3B 75%)"></i><i class="gsheen" data-fx="sheen" data-t="133.58"></i></div>
+  <div style="position:absolute;left:0;top:0;width:540px;height:760px;border-radius:0 0 270px 270px;overflow:hidden;z-index:2"><img data-fx="rise" data-t="132.88000000000002" src="img/cut_suit.png" style="position:absolute;left:-100px;top:112px;width:740px;height:656px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))"></div>
+ </div></div>
+  <div class="el" style="left:0;right:0;margin:auto;top:840px;width:max-content" data-in="133.03" data-a="pop" data-sfx="pop"><span class="pill" style="background:#D7263D;color:#fff;font-size:42px;padding:14px 36px">মেম্বার পদপ্রার্থী · ৪ নং ওয়ার্ড</span></div>
+  <div class="el big" style="left:0;right:0;top:930px;font-size:100px;color:#0B5D3B" data-in="135.25" data-sfx="thud">মোঃ <span class="hl" data-hl="135.47">জামাল হোসেন</span></div>
+  <div class="el" style="left:0;right:0;top:1080px;text-align:center;font:700 40px/1.3 var(--font);color:#2E8B57;font-style:italic" data-in="136.03" data-sfx="0">“সবার আগে মানুষ, সবার আগে মানবতা”</div>
+  <div class="el" style="left:0;right:0;margin:auto;top:1170px;width:max-content" data-in="136.57" data-a="pop" data-sfx="sparkle"><div style="background:#0B5D3B;color:#fff;border-radius:999px;padding:16px 44px;font:800 44px/1.3 var(--font);box-shadow:0 18px 36px -12px rgba(11,93,59,.6)">দোয়া, ভালোবাসা ও <span style="color:#F5C542">সহযোগিতা</span> কামনা করছি</div></div>
+  <div class="el" style="left:0;right:0;top:1300px;text-align:center;font:700 44px/1.3 var(--font);color:#0B5D3B" data-in="140.2" data-sfx="0">আসসালামু আলাইকুম</div>
+ </div>
+</div>
+<div class="scene dark" data-s="142.7" data-origin="540,960">
+ <div class="stage"><div class="beams"><i class="beam" style="left:180px" data-fx="beam" data-a="-16"></i><i class="beam" style="left:450px" data-fx="beam" data-a="0"></i><i class="beam" style="left:720px" data-fx="beam" data-a="16"></i></div>
+  <div class="el" style="left:390px;top:470px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:6px solid #F5C542;box-shadow:0 0 60px rgba(245,197,66,.55)" data-in="142.95" data-a="pop" data-sfx="sparkle"><img src="img/photo.png" style="width:100%;height:100%;object-fit:cover"></div>
+  <svg class="abs" style="left:346px;top:426px" width="388" height="388" viewBox="0 0 388 388"><circle data-draw="143.1,1.0" cx="194.0" cy="194.0" r="174" fill="none" stroke="#F5C542" stroke-width="3" stroke-linecap="round" transform="rotate(-90 194.0 194.0)" style="filter:drop-shadow(0 0 10px #F5C542)"/></svg>
+  <div class="el" style="left:0;right:0;top:830px;text-align:center;font:600 40px/1 Montserrat;letter-spacing:.18em;color:#B5D3C0" data-in="143.29999999999998" data-sfx="0">CREATED BY</div>
+  <div class="el" style="left:0;right:0;top:890px;text-align:center;font:800 104px/1.1 Montserrat;color:#F5F9F2" data-in="143.45" data-sfx="0"><span class="glow" data-gl="143.6">Sayem Jamil</span></div>
+  <div class="el" style="left:0;right:0;top:1030px;text-align:center;font:600 40px/1.2 Montserrat;color:#B5D3C0" data-in="143.7" data-sfx="0">Graphic Designer &amp; Video Editor</div>
+  <div class="el" style="left:0;right:0;top:1110px;display:flex;justify-content:center;gap:26px" data-in="143.89999999999998" data-sfx="0">
+   <img class="el tool" src="img/tool_0.png" data-in="143.95" data-a="pop" style="position:relative;--g:#B98CFF"><img class="el tool" src="img/tool_1.png" data-in="144.04999999999998" data-a="pop" data-sfx="0" style="position:relative;--g:#31A8FF"><img class="el tool" src="img/tool_2.png" data-in="144.14999999999998" data-a="pop" data-sfx="0" style="position:relative;--g:#EA77FF"><img class="el tool" src="img/tool_3.png" data-in="144.25" data-a="pop" data-sfx="0" style="position:relative;--g:#FF9A00">
+  </div>
+  <div class="el glowcard cta" style="top:1290px;left:150px;width:780px;height:96px" data-in="144.5" data-sfx="tick"><div class="ic" style="width:58px;height:58px"><svg width="34" height="34" viewBox="0 0 26 26"><path d="M13 2a11 11 0 0 0-9.5 16.5L2 24l5.7-1.5A11 11 0 1 0 13 2z" fill="none" stroke="#F5F9F2" stroke-width="2.4" stroke-linejoin="round"/></svg></div><span class="k" style="font-size:30px;width:170px">WhatsApp</span><span class="v" style="font-size:42px">01620141960</span></div>
+ </div>
+</div>
+<div class="el badge" style="left:36px;top:44px" data-in="21.3" data-out="132.58" data-a="left" data-sfx="0"><div class="bph"><img src="img/cut_wave.png"><i class="bring" data-fx="orbit" data-t="0"></i></div><div><b>মোঃ জামাল হোসেন</b><span>মেম্বার পদপ্রার্থী · ৪ নং ওয়ার্ড</span></div></div>
+<div class="el badge cr" style="right:36px;top:52px" data-in="5.27" data-out="132.58" data-a="fade" data-sfx="0"><div class="bph sm"><img src="img/photo.png" data-fx="spinph" data-t="0"></div><div><span>Created by</span><b>Sayem Jamil</b></div></div>
+<div id="cap"><div class="t"></div></div>
+</div>
+<script>
+window.VIDEO={end:147.1,origin:[540,960],revealRadius:2250,host:null,captions:{hideAt:132.68,maxWords:5},logos:{},
+ extraCues:[[0.02,'whoosh'],[0.6,'sparkle'],[142.25,'riser'],[142.95,'thud'],[145.0,'bell']]};
+</script>
+<script src="data.js"></script>
+<script src="logos.js"></script>
+<script src="engine/engine.js"></script>
+<script>
+const _c=x=>Math.min(1,Math.max(0,x));
+FX.card3d=(el,t)=>{const p=1-Math.pow(1-_c((t-+el.dataset.t)/.95),3);const r=+el.dataset.r;const d=Math.sin((t-+el.dataset.t)*.9)*1.2;
+ el.style.transform=`perspective(1600px) rotateY(${(1-p)*-32+d}deg) rotateX(${(1-p)*12}deg) rotate(${r*(0.4+0.6*p)}deg)`;};
+FX.kb=(el,t)=>{const p=_c((t-+el.dataset.t)/7);el.style.transform=`scale(${1.12-0.1*p})`;};
+FX.glassin=(el,t)=>{const x=_c((t-+el.dataset.t)/.75);const c1=1.70158,c3=c1+1;const b=x<=0?0:1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);el.style.transform=`scale(${b}) rotate(${-28*(1-x)*(1-x)}deg)`;el.style.opacity=_c(x*4);};
+FX.sheen=(el,t)=>{const x=_c((t-+el.dataset.t)/.7);el.style.transform=`translateX(${-200+520*(1-Math.pow(1-x,2))}%) rotate(20deg)`;};
+FX.rise=(el,t)=>{const x=_c((t-+el.dataset.t)/.9);const e=1-Math.pow(1-x,3);el.style.transform=`translateY(${(1-e)*260}px) scale(${1.15-0.15*e})`;el.style.transformOrigin="50% 100%";};
+FX.orbit=(el,t)=>{el.style.transform=`rotate(${t*22}deg)`;};
+FX.spinph=(el,t)=>{el.style.transform=`rotateY(${Math.sin(t*0.9)*28}deg)`;};
+FX.flipin=(el,t)=>{const x=_c((t-+el.dataset.t)/.7);const e=1-Math.pow(1-x,3);el.style.transform=`perspective(1200px) rotateY(${(1-e)*-90}deg) translateZ(${(1-e)*-120}px)`;};
+FX.spinin=(el,t)=>{const x=_c((t-+el.dataset.t)/.8);const e=1-Math.pow(1-x,3);el.style.transform=`perspective(900px) rotateY(${(1-e)*360}deg) rotateX(${Math.sin(t*1.3+ +el.dataset.t)*10}deg)`;};
+FX.strike=(el,t)=>{el.style.setProperty('--w',(100*_c((t-+el.dataset.t)/.35))+'%');el.style.color=t>+el.dataset.t?'#9AA79F':'';};
+FX.calflip=(el,t)=>{const x=_c((t-+el.dataset.t)/1.8);const k=(x*12)%1;el.style.transform=`rotateX(${x>=1?0:-k*180}deg)`;el.style.opacity=x>=1?0:1;};
+const BN=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+FX.count=(el,t)=>{const x=_c((t-+el.dataset.t)/+el.dataset.d);const e=1-Math.pow(1-x,2);el.textContent=BN(Math.max(1,Math.round(e*+el.dataset.to)));};
+const SEQP=[];
+FX.seq=(el,t)=>{const n=+el.dataset.n;const i=Math.min(n,Math.max(1,1+Math.floor((t-+el.dataset.t)*30*+el.dataset.rate)));const src=`seq/${el.dataset.k}/${String(i).padStart(3,'0')}.jpg`;
+ if(el._src!==src){el._src=src;el.src=src;SEQP.push(el.decode().catch(()=>{}));}};
+</script>
+<script src="three.iife.js"></script>
+<script src="mapdata.js"></script>
+<script src="scenes3d.js"></script>
+<script>
+// soft tick on every word highlight / gold pill
+document.querySelectorAll('[data-hl],[data-gp]').forEach(s=>VIDEO.extraCues.push([+(s.dataset.hl||s.dataset.gp),'tick']));
+// wait for footage frames to decode before each frame is captured
+const _seek=window.seek;window.seek=t=>{_seek(t);const p=Promise.all(SEQP.splice(0));return p;};
+</script>
+</body></html>
